@@ -4,8 +4,8 @@
   html,
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #F5F5F5;
-    color: #212121;
+    background-color: #F6F7F9;
+    color: #141519;
     -webkit-tap-highlight-color: transparent;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -31,33 +31,108 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Hepsiburada İmza Çok Renkli Şerit (Animasyonlu) */
 .hb-rainbow-bar {
-  height: 4px;
+  height: 3.5px;
   width: 100%;
   background: linear-gradient(
     90deg,
     #FF6000 0%,
-    #FF6000 28%,
-    #00B4D8 28%,
-    #00B4D8 48%,
-    #7B2CBF 48%,
+    #FF8500 24%,
+    #00B4D8 24%,
+    #00B4D8 46%,
+    #7B2CBF 46%,
     #7B2CBF 68%,
-    #43AA8B 68%,
-    #43AA8B 84%,
-    #FFB703 84%,
+    #2EC4B6 68%,
+    #2EC4B6 85%,
+    #FFB703 85%,
     #FFB703 100%
   );
 }
 
-.hb-card {
+/* Ultra Premium Ürün & Aksiyon Kartı */
+.luxury-card {
   background: #FFFFFF;
-  border: 1px solid #E5E7EB;
-  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03), 0 12px 28px -16px rgba(15, 23, 42, 0.09);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
 }
 
-.hb-card:hover {
-  border-color: #D1D5DB;
-  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.12);
+.luxury-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 96, 0, 0.28);
+  box-shadow:
+    0 12px 24px -10px rgba(255, 96, 0, 0.14),
+    0 24px 48px -20px rgba(15, 23, 42, 0.16);
+}
+
+/* Işık Süpürmeli (Shimmer) Lüks Buton */
+.btn-luxury {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.2s ease;
+}
+
+.btn-luxury::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-luxury:hover::after {
+  left: 150%;
+}
+
+.btn-luxury:active {
+  transform: scale(0.97);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(16px, -18px) scale(1.06); }
+}
+
+@keyframes floatReverse {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-18px, 14px) scale(1.08); }
+}
+
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 9s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 11s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fadeUpIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes modalFadeIn {
@@ -68,7 +143,7 @@
 @keyframes modalSlideUp {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.99);
+    transform: translateY(14px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -77,9 +152,9 @@
 }
 
 .animate-modal-backdrop {
-  animation: modalFadeIn 0.16s ease-out both;
+  animation: modalFadeIn 0.18s ease-out both;
 }
 
 .animate-modal-panel {
-  animation: modalSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: modalSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
 }

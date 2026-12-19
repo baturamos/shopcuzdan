@@ -32,17 +32,17 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   }, [resolvedUrl]);
 
   if (resolvedUrl && !imgFailed) {
-    const imgContainer =
+    const imgSize =
       size === 'sm'
-        ? 'h-9 max-w-[140px] px-2 py-1 rounded-xl'
+        ? 'h-9 max-w-[165px]'
         : size === 'lg'
-          ? 'h-14 sm:h-16 max-w-[240px] px-4 py-2 rounded-2xl'
-          : 'h-11 max-w-[180px] px-3 py-1.5 rounded-xl';
+          ? 'h-14 sm:h-16 max-w-[240px]'
+          : 'h-10 sm:h-11 max-w-[195px]';
 
     return (
       <div
         title={siteName}
-        className={`${imgContainer} bg-white border border-orange-200/70 inline-flex items-center justify-center shadow-xs overflow-hidden shrink-0 ${className}`}
+        className={`${imgSize} inline-flex items-center justify-center overflow-hidden shrink-0 ${className}`}
       >
         <img
           src={resolvedUrl}
@@ -62,7 +62,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   return (
     <div
       title={siteName}
-      className={`${fallbackSize} rounded-2xl bg-gradient-to-br from-[#FF6000] via-[#FF7A00] to-[#FF922B] text-white flex items-center justify-center shadow-[0_4px_14px_rgba(255,96,0,0.3)] shrink-0 ${className}`}
+      className={`${fallbackSize} rounded-2xl bg-gradient-to-br from-[#FF6000] via-[#FF7A00] to-[#FF922B] text-white flex items-center justify-center shadow-[0_6px_18px_rgba(255,96,0,0.32)] shrink-0 ${className}`}
     >
       <Wallet className={iconClasses} />
     </div>
