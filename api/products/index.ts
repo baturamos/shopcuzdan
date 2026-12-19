@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
+﻿import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { getSupabase } from '../_lib/supabase.js';
 import { HttpError, handleError, handlePreflight, sendJson, toNumber } from '../_lib/http.js';
 
@@ -58,7 +58,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     const { data, count, error } = await query.range(offset, offset + limit - 1);
 
     if (error) {
-      throw new HttpError(500, 'Ürün listesi alınamadı.');
+      throw new HttpError(500, 'SUPABASE HATA: ' + error.message);
     }
 
     const items = (data ?? []).map((p) => ({
@@ -79,3 +79,4 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     handleError(res, err);
   }
 }
+
