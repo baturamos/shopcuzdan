@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
 
@@ -28,20 +28,20 @@ export const SubPageHeader: React.FC<SubPageHeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 md:static z-20 bg-white/90 md:bg-transparent backdrop-blur-md md:backdrop-blur-none border-b border-slate-200/70 md:border-none h-14 px-3 md:px-0 md:pt-4 md:pb-1 flex items-center justify-between">
+    <header className="sticky top-0 md:static z-20 bg-white/85 md:bg-transparent backdrop-blur-xl md:backdrop-blur-none border-b border-neutral-200/70 md:border-none h-14 px-3.5 md:px-0 md:pt-5 md:pb-2 flex items-center justify-between">
       <div className="w-20 flex items-center">
         {showBack && (
           <button
             type="button"
             onClick={handleBack}
             aria-label="Geri"
-            className="w-9 h-9 -ml-1 md:ml-0 rounded-xl md:bg-white md:border md:border-slate-200/80 md:shadow-2xs flex items-center justify-center text-slate-900 hover:bg-slate-100 active:scale-95 transition"
+            className="w-9 h-9 -ml-1 md:ml-0 rounded-xl bg-neutral-100/80 md:bg-white border border-transparent md:border-neutral-200/80 md:shadow-2xs flex items-center justify-center text-neutral-900 hover:border-neutral-300 hover:bg-neutral-100 active:scale-95 transition"
           >
-            <ChevronLeft className="w-5 h-5" />
+            <ChevronLeft className="w-4.5 h-4.5" />
           </button>
         )}
       </div>
-      <h1 className="text-[16px] md:text-lg font-bold text-slate-900 tracking-tight truncate text-center flex-1">
+      <h1 className="text-[15px] md:text-lg font-extrabold text-neutral-950 tracking-tight truncate text-center flex-1">
         {title}
       </h1>
       <div className="w-20 flex items-center justify-end">{rightSlot}</div>
