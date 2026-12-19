@@ -55,64 +55,6 @@ export const HomePage: React.FC = () => {
         });
         if (category) params.set('category', category);
         const res = await apiRequest<{ items: Product[]; hasMore: boolean }>(
-@'
-import React, { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import {
-  ChevronDown,
-  Crown,
-  Users,
-  Flame,
-  Gift,
-  X,
-  Check,
-  Loader2,
-  Sparkles,
-  ShieldCheck,
-  ArrowUpRight,
-  Zap,
-} from 'lucide-react';
-import { AppShell } from '../components/AppShell';
-import { BrandLogo } from '../components/BrandLogo';
-import { ProductModal } from '../components/ProductModal';
-import { BRAND_NAME } from '../config/brand';
-import type { Product } from '../types';
-import { apiRequest } from '../utils/api';
-import { formatTL } from '../utils/format';
-import { useAuth } from '../context/AuthContext';
-import { useToast } from '../context/ToastContext';
-
-const PAGE_SIZE = 8;
-const LANGUAGES = ['Türkçe', 'English', 'Deutsch'];
-
-export const HomePage: React.FC = () => {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [hasMore, setHasMore] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [activeCategory, setActiveCategory] = useState<string>('');
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [language, setLanguage] = useState('Türkçe');
-  const [langMenuOpen, setLangMenuOpen] = useState(false);
-  const [vipModalOpen, setVipModalOpen] = useState(false);
-
-  const { user, settings } = useAuth();
-  const { showToast } = useToast();
-  const navigate = useNavigate();
-
-  const siteName = settings.site_name?.trim() || BRAND_NAME;
-
-  const fetchProducts = useCallback(
-    async (offset: number, append: boolean, category: string) => {
-      if (append) setLoadingMore(true);
-      else setLoading(true);
-      try {
-        const params = new URLSearchParams({
-          offset: String(offset),
-          limit: String(PAGE_SIZE),
-        });
-        if (category) params.set('category', category);
-        const res = await apiRequest<{ items: Product[]; hasMore: boolean }>(
           `/api/products?${params.toString()}`,
           { auth: false }
         );
@@ -174,7 +116,6 @@ export const HomePage: React.FC = () => {
 
   return (
     <AppShell showBottomNav>
-      {/* Mobil Üst Bar (< md) */}
       <header className="md:hidden sticky top-0 z-20 bg-white/90 backdrop-blur-xl border-b border-slate-200/70 px-4 h-14 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <div className="p-0.5 rounded-xl bg-slate-950">
@@ -224,7 +165,6 @@ export const HomePage: React.FC = () => {
       </header>
 
       <main className="px-3.5 md:px-0 pt-4 md:pt-7 space-y-6">
-        {/* Premium Hero Vitrin */}
         <section className="relative overflow-hidden rounded-3xl bg-slate-950 text-white p-6 sm:p-8 md:p-10 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.45)] border border-slate-800/80">
           <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-500/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-indigo-500/20 blur-3xl" />
@@ -289,7 +229,6 @@ export const HomePage: React.FC = () => {
           </div>
         </section>
 
-        {/* Hızlı İşlem Kartları */}
         <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {quickActions.map((item) => {
             const Icon = item.icon;
@@ -320,7 +259,6 @@ export const HomePage: React.FC = () => {
           })}
         </section>
 
-        {/* Günlük Öneri Bölümü */}
         <section className="space-y-4">
           <div className="flex items-center justify-between px-0.5">
             <div className="flex items-center gap-2.5">
@@ -456,10 +394,8 @@ export const HomePage: React.FC = () => {
         </section>
       </main>
 
-      {/* Ürün Detay Modalı */}
       <ProductModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
 
-      {/* VIP Yükselt Bilgi Modalı */}
       {vipModalOpen && (
         <div
           className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center px-5 animate-modal-backdrop"
