@@ -26,9 +26,10 @@ export const HelpPage: React.FC = () => {
   const [section, setSection] = useState<'menu' | 'about' | 'faq'>('menu');
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
+  const siteName = settings.site_name?.trim() || BRAND_NAME;
   const aboutText =
     settings.about_us ||
-    `${BRAND_NAME}, mobil öncelikli alışveriş deneyimini şeffaf cüzdan ve sipariş yönetimiyle birleştiren modern bir e-ticaret platformudur.`;
+    `${siteName}, mobil öncelikli alışveriş deneyimini şeffaf cüzdan ve sipariş yönetimiyle birleştiren modern bir e-ticaret platformudur.`;
 
   const faqs = useMemo<FaqItem[]>(() => {
     if (!settings.faq_json) return DEFAULT_FAQS;
@@ -43,7 +44,7 @@ export const HelpPage: React.FC = () => {
   }, [settings.faq_json]);
 
   return (
-    <AppShell>
+    <AppShell narrow>
       <SubPageHeader
         title={
           section === 'about'
@@ -66,9 +67,9 @@ export const HelpPage: React.FC = () => {
         }
       />
 
-      <main className="p-3.5 space-y-3">
+      <main className="p-3.5 md:px-0 space-y-3">
         {section === 'menu' && (
-          <section className="bg-white rounded-2xl border border-gray-100 shadow-[0_1px_4px_rgba(0,0,0,0.03)] overflow-hidden divide-y divide-gray-100">
+          <section className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] overflow-hidden divide-y divide-slate-100">
             <button
               type="button"
               onClick={() => setSection('about')}
@@ -96,8 +97,8 @@ export const HelpPage: React.FC = () => {
         )}
 
         {section === 'about' && (
-          <section className="bg-white rounded-2xl p-5 border border-gray-100 shadow-[0_1px_4px_rgba(0,0,0,0.03)] space-y-3">
-            <h2 className="text-base font-bold text-[#111827]">{BRAND_NAME} Hakkında</h2>
+          <section className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-3">
+            <h2 className="text-base font-bold text-slate-900">{siteName} Hakkında</h2>
             <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-line">
               {aboutText}
             </p>

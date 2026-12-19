@@ -46,13 +46,13 @@ export const AddressesPage: React.FC = () => {
   };
 
   return (
-    <AppShell>
+    <AppShell narrow>
       <SubPageHeader title="Gönderim Adresim" backTo="/profile" />
 
-      <main className="p-4 space-y-4">
+      <main className="p-4 md:px-0 space-y-4">
         <form onSubmit={handleSubmit} className="space-y-4">
-          <section className="bg-white rounded-2xl p-5 border border-gray-100 shadow-[0_1px_4px_rgba(0,0,0,0.03)] space-y-3">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#111827]">
+          <section className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-3">
+            <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
               <MapPin className="w-4 h-4" />
               <span>Teslimat Adresi</span>
             </div>
@@ -61,14 +61,14 @@ export const AddressesPage: React.FC = () => {
               value={shippingAddress}
               onChange={(e) => setShippingAddress(e.target.value)}
               placeholder="Ad Soyad, Mahalle, Sokak, Bina/Daire No, İlçe / İl ve iletişim telefonunuzu yazın..."
-              className="w-full rounded-xl border border-gray-200 p-3 text-sm text-[#111827] placeholder:text-gray-400 focus:border-[#111827] outline-none resize-none"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 p-3.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none resize-none transition"
             />
           </section>
 
           <button
             type="submit"
             disabled={saving}
-            className="w-full h-12 rounded-full bg-[#111827] text-white font-semibold text-sm hover:bg-black active:scale-[0.99] transition disabled:opacity-60"
+            className="w-full h-12 rounded-full bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 active:scale-[0.99] shadow-sm transition disabled:opacity-60"
           >
             {saving ? 'Kaydediliyor...' : 'Adresi Kaydet'}
           </button>

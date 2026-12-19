@@ -1,6 +1,5 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { BRAND_NAME } from './config/brand';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
@@ -27,10 +26,6 @@ import { NotificationsPage } from './pages/NotificationsPage';
 import { AdminPage } from './pages/AdminPage';
 
 export const App: React.FC = () => {
-  useEffect(() => {
-    document.title = `${BRAND_NAME} - E-Ticaret, Sipariş & Cüzdan Platformu`;
-  }, []);
-
   return (
     <BrowserRouter>
       <ToastProvider>

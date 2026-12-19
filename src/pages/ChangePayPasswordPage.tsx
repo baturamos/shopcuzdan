@@ -49,42 +49,42 @@ export const ChangePayPasswordPage: React.FC = () => {
   };
 
   return (
-    <AppShell>
+    <AppShell narrow>
       <SubPageHeader title="Ödeme Şifresini Değiştir" backTo="/profile" />
 
-      <main className="p-4">
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <section className="bg-white rounded-2xl p-5 border border-gray-100 shadow-[0_1px_4px_rgba(0,0,0,0.03)] space-y-5">
+      <main className="p-4 md:px-0">
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <section className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-4">
             <label className="block">
-              <span className="text-xs font-medium text-gray-600">Mevcut Ödeme Şifresi</span>
+              <span className="text-xs font-semibold text-slate-700">Mevcut Ödeme Şifresi</span>
               <input
                 type="password"
                 value={currentPayPassword}
                 onChange={(e) => setCurrentPayPassword(e.target.value)}
                 placeholder="Mevcut ödeme şifrenizi girin"
-                className="mt-1.5 w-full pb-2.5 text-sm border-b border-gray-200 focus:border-[#111827] outline-none bg-transparent"
+                className="mt-1.5 w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 text-sm outline-none transition"
               />
             </label>
 
             <label className="block">
-              <span className="text-xs font-medium text-gray-600">Yeni Ödeme Şifresi</span>
+              <span className="text-xs font-semibold text-slate-700">Yeni Ödeme Şifresi</span>
               <input
                 type="password"
                 value={newPayPassword}
                 onChange={(e) => setNewPayPassword(e.target.value)}
                 placeholder="En az 4 karakter"
-                className="mt-1.5 w-full pb-2.5 text-sm border-b border-gray-200 focus:border-[#111827] outline-none bg-transparent"
+                className="mt-1.5 w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 text-sm outline-none transition"
               />
             </label>
 
             <label className="block">
-              <span className="text-xs font-medium text-gray-600">Yeni Ödeme Şifresi Tekrar</span>
+              <span className="text-xs font-semibold text-slate-700">Yeni Ödeme Şifresi Tekrar</span>
               <input
                 type="password"
                 value={confirmPayPassword}
                 onChange={(e) => setConfirmPayPassword(e.target.value)}
                 placeholder="Yeni ödeme şifrenizi tekrar girin"
-                className="mt-1.5 w-full pb-2.5 text-sm border-b border-gray-200 focus:border-[#111827] outline-none bg-transparent"
+                className="mt-1.5 w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 text-sm outline-none transition"
               />
             </label>
           </section>
@@ -92,7 +92,7 @@ export const ChangePayPasswordPage: React.FC = () => {
           <button
             type="submit"
             disabled={saving}
-            className="w-full h-12 rounded-full bg-[#111827] text-white font-semibold text-sm hover:bg-black transition disabled:opacity-60"
+            className="w-full h-12 rounded-full bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 active:scale-[0.99] shadow-sm transition disabled:opacity-60"
           >
             {saving ? 'Güncelleniyor...' : 'Ödeme Şifresini Güncelle'}
           </button>

@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Camera, Loader2, X } from 'lucide-react';
+import { Camera, Loader2, X, Copy } from 'lucide-react';
 import { AppShell } from '../components/AppShell';
 import { SubPageHeader } from '../components/SubPageHeader';
 import { useAuth } from '../context/AuthContext';
@@ -109,11 +109,11 @@ export const DepositPage: React.FC = () => {
   const bankRows = [
     { label: 'Banka Adı', value: bankName },
     { label: 'Banka IBAN Numarası', value: bankIban, mono: true },
-    { label: 'İsim', value: accountHolder },
+    { label: 'Alıcı İsim', value: accountHolder },
   ];
 
   return (
-    <AppShell>
+    <AppShell narrow>
       <SubPageHeader
         title="Yükleme"
         backTo="/profile"
@@ -121,33 +121,34 @@ export const DepositPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/deposit-records')}
-            className="text-xs font-medium text-[#2563EB] hover:underline"
+            className="text-xs font-semibold text-blue-600 hover:underline"
           >
             Kayıtlar
           </button>
         }
       />
 
-      <main className="p-3.5 space-y-3.5">
+      <main className="p-3.5 md:px-0 space-y-4">
         {/* Koyu Degrade Bakiye Kartı */}
-        <section className="rounded-2xl p-5 bg-gradient-to-br from-[#111827] via-[#1F2937] to-[#0B0F19] text-white shadow-md">
-          <p className="text-xs text-gray-300 font-medium">Bakiye</p>
-          <p className="text-[28px] font-extrabold tracking-tight mt-1">
+        <section className="relative overflow-hidden rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0B1120] text-white shadow-[0_12px_30px_rgba(15,23,42,0.16)] ring-1 ring-white/10">
+          <div className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-blue-500/20 blur-2xl" />
+          <p className="text-xs text-slate-300 font-medium">Mevcut Bakiye</p>
+          <p className="text-[28px] sm:text-[32px] font-extrabold tracking-tight mt-1 tabular-nums">
             {formatTL(user?.balance ?? 0)}
           </p>
         </section>
 
         {/* Beyaz Banka Bilgi Kartı */}
-        <section className="bg-white rounded-2xl p-4 border border-gray-100 shadow-[0_1px_4px_rgba(0,0,0,0.03)] divide-y divide-gray-100">
+        <section className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] divide-y divide-slate-100">
           {bankRows.map((row) => (
             <div
               key={row.label}
               className="py-3 first:pt-0.5 last:pb-0.5 flex items-center justify-between gap-3"
             >
               <div className="min-w-0">
-                <p className="text-[11px] text-gray-400">{row.label}</p>
+                <p className="text-[11px] font-medium text-slate-400">{row.label}</p>
                 <p
-                  className={`text-[13.5px] font-semibold text-[#111827] break-all mt-0.5 ${
+                  className={`text-[13.5px] font-semibold text-slate-900 break-all mt-0.5 ${
                     row.mono ? 'font-mono text-[12.5px]' : ''
                   }`}
                 >
@@ -156,9 +157,10 @@ export const DepositPage: React.FC = () => {
               </div>
               <button
                 type="button"
-                onClick={() => handleCopy(row.label, row.value)}
-                className="shrink-0 px-3 h-7 rounded-md border border-[#2563EB] text-[#2563EB] text-xs font-medium hover:bg-blue-50 active:scale-95 transition"
+                onClick={() => void handleCopy(row.label, row.value)}
+                className="shrink-0 px-3 h-8 rounded-lg border border-blue-200 bg-blue-50/70 text-blue-600 text-xs font-semibold hover:bg-blue-100/70 active:scale-95 transition inline-flex items-center gap-1"
               >
+                <Copy className="w-3 h-3" />
                 Kopyala
               </button>
             </div>
@@ -167,11 +169,11 @@ export const DepositPage: React.FC = () => {
 
         {/* Fiş Kartı */}
         <form onSubmit={handleSubmit} className="space-y-4">
-          <section className="bg-white rounded-2xl p-4 border border-gray-100 shadow-[0_1px_4px_rgba(0,0,0,0.03)] space-y-4">
-            <h2 className="text-sm font-bold text-[#111827]">Fiş</h2>
+          <section className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-4">
+            <h2 className="text-sm font-bold text-slate-900">Ödeme Bildirimi &amp; Fiş</h2>
 
             <label className="block">
-              <span className="text-xs font-medium text-gray-600">Miktar</span>
+              <span className="text-xs font-semibold text-slate-700">Yükleme Miktarı (TL)</span>
               <input
                 type="number"
                 step="0.01"
@@ -179,23 +181,23 @@ export const DepositPage: React.FC = () => {
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 placeholder="Lütfen miktar girin"
-                className="mt-1.5 w-full pb-2 text-sm text-[#111827] placeholder:text-gray-400 border-b border-gray-200 focus:border-[#2563EB] outline-none bg-transparent"
+                className="mt-1.5 w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition tabular-nums"
               />
             </label>
 
             <label className="block">
-              <span className="text-xs font-medium text-gray-600">Gönderen IBAN</span>
+              <span className="text-xs font-semibold text-slate-700">Gönderen IBAN</span>
               <input
                 type="text"
                 value={senderIban}
                 onChange={(e) => setSenderIban(e.target.value.toUpperCase())}
                 placeholder="Lütfen banka IBAN numaranızı girin"
-                className="mt-1.5 w-full pb-2 text-sm font-mono text-[#111827] placeholder:font-sans placeholder:text-gray-400 border-b border-gray-200 focus:border-[#2563EB] outline-none bg-transparent uppercase"
+                className="mt-1.5 w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 text-sm font-mono text-slate-900 placeholder:font-sans placeholder:text-slate-400 outline-none transition uppercase"
               />
             </label>
 
             <div>
-              <span className="block text-xs font-medium text-gray-600 mb-2">
+              <span className="block text-xs font-semibold text-slate-700 mb-2">
                 Ödeme makbuzunun fotoğrafı
               </span>
 
@@ -208,14 +210,14 @@ export const DepositPage: React.FC = () => {
               />
 
               {previewUrl ? (
-                <div className="relative w-28 h-28 rounded-2xl overflow-hidden border border-gray-200 bg-gray-50">
+                <div className="relative w-32 h-32 rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-2xs">
                   <img
                     src={previewUrl}
                     alt="Ödeme makbuzu"
                     className="w-full h-full object-cover"
                   />
                   {uploading && (
-                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center text-white">
+                    <div className="absolute inset-0 bg-slate-900/50 flex items-center justify-center text-white">
                       <Loader2 className="w-6 h-6 animate-spin" />
                     </div>
                   )}
@@ -227,7 +229,7 @@ export const DepositPage: React.FC = () => {
                         setReceiptUrl('');
                         if (fileInputRef.current) fileInputRef.current.value = '';
                       }}
-                      className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/65 text-white flex items-center justify-center"
+                      className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-slate-900/75 text-white flex items-center justify-center hover:bg-slate-900 transition"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -237,16 +239,16 @@ export const DepositPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-28 h-28 rounded-2xl border-2 border-dashed border-gray-300 bg-[#F5F6F8] hover:border-[#2563EB] hover:bg-blue-50/30 flex flex-col items-center justify-center gap-1.5 text-gray-400 hover:text-[#2563EB] transition"
+                  className="w-32 h-32 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 hover:border-blue-500 hover:bg-blue-50/40 flex flex-col items-center justify-center gap-1.5 text-slate-400 hover:text-blue-600 transition"
                 >
                   <Camera className="w-7 h-7" />
-                  <span className="text-[11px] font-medium">Fotoğraf Yükle</span>
+                  <span className="text-[11px] font-semibold">Fotoğraf Yükle</span>
                 </button>
               )}
             </div>
           </section>
 
-          <p className="text-[11.5px] text-gray-500 px-1 leading-relaxed">
+          <p className="text-[11.5px] text-slate-500 px-1 leading-relaxed">
             Transfer işleminizi tamamladıktan sonra dekont görüntüsünü yükleyip gönderin. Onay
             süreci tamamlandığında tutar otomatik olarak bakiyenize yansıtılır.
           </p>
@@ -254,9 +256,9 @@ export const DepositPage: React.FC = () => {
           <button
             type="submit"
             disabled={submitting || uploading}
-            className="w-full h-12 rounded-full bg-[#2563EB] text-white font-semibold text-sm hover:bg-blue-700 active:scale-[0.99] transition disabled:opacity-60"
+            className="w-full h-12 rounded-full bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 active:scale-[0.99] shadow-sm transition disabled:opacity-60"
           >
-            {submitting ? 'Gönderiliyor...' : 'Gönder'}
+            {submitting ? 'Gönderiliyor...' : 'Yükleme Talebi Gönder'}
           </button>
         </form>
       </main>

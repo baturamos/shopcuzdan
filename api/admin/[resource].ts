@@ -1,15 +1,104 @@
+import crypto from 'node:crypto';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { getSupabase } from '../_lib/supabase.js';
-import { USER_PUBLIC_COLUMNS, normalizeUser, requireAdmin } from '../_lib/auth.js';
+import { USER_PUBLIC_COLUMNS, normalizeUser, requireAdmin, type UserRole } from '../_lib/auth.js';
 import { HttpError, handleError, handlePreflight, parseBody, sendJson, toNumber } from '../_lib/http.js';
+
+const ALLOWED_UPLOAD_MIMES: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/jpg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+  'image/svg+xml': 'svg',
+  'image/x-icon': 'ico',
+  'image/vnd.microsoft.icon': 'ico',
+  'image/gif': 'gif',
+};
+
+const VALID_ROLES: UserRole[] = ['user', 'vip', 'moderator', 'admin'];
+
+function getResource(req: VercelRequest): string {
+  const raw = Array.isArray(req.query.resource) ? req.query.resource[0] : req.query.resource;
+  if (typeof raw === 'string' && raw.length > 0) {
+    return raw;
+  }
+  const pathname = (req.url ?? '').split('?')[0];
+  const segments = pathname.split('/').filter(Boolean);
+  return segments[segments.length - 1] ?? '';
+}
+
+function normalizeProduct(row: Record<string, unknown>) {
+  return {
+    ...row,
+    description: row.description ? String(row.description) : '',
+    sort_order: Number(row.sort_order ?? 0),
+    price: Number(row.price ?? 0),
+    old_price: row.old_price !== null && row.old_price !== undefined ? Number(row.old_price) : null,
+    is_active: Boolean(row.is_active),
+  };
+}
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
   if (handlePreflight(req, res)) return;
 
   try {
     requireAdmin(req);
-    const resource = typeof req.query.resource === 'string' ? req.query.resource : '';
+    const resource = getResource(req);
     const supabase = getSupabase();
+
+    // 0. MEDIA UPLOAD (Logos, Favicons, Product Images -> Supabase Storage 'media')
+    if (resource === 'upload') {
+      if (req.method !== 'POST') throw new HttpError(405, 'Yalnızca POST desteklenir.');
+
+      const body = parseBody<{
+        dataUrl?: string;
+        folder?: 'logos' | 'products' | 'branding';
+        fileName?: string;
+      }>(req);
+
+      const dataUrl = body.dataUrl ?? '';
+      const folder =
+        body.folder === 'products'
+          ? 'products'
+          : body.folder === 'branding'
+            ? 'logos'
+            : 'logos';
+
+      const match = /^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/.exec(dataUrl);
+      if (!match) {
+        throw new HttpError(400, 'Geçerli bir görsel dosyası (PNG, JPG, WEBP, SVG veya ICO) seçin.');
+      }
+
+      const mime = match[1].toLowerCase();
+      const ext = ALLOWED_UPLOAD_MIMES[mime];
+      if (!ext) {
+        throw new HttpError(400, 'Desteklenmeyen dosya formatı. PNG, JPG, WEBP, SVG veya ICO kullanın.');
+      }
+
+      const buffer = Buffer.from(match[2], 'base64');
+      if (buffer.length > 4 * 1024 * 1024) {
+        throw new HttpError(400, 'Görsel boyutu en fazla 4 MB olabilir.');
+      }
+
+      const filePath = `${folder}/${Date.now()}-${crypto.randomBytes(4).toString('hex')}.${ext}`;
+      const { error: uploadErr } = await supabase.storage
+        .from('media')
+        .upload(filePath, buffer, {
+          contentType: mime,
+          upsert: false,
+        });
+
+      if (uploadErr) {
+        throw new HttpError(
+          500,
+          `Görsel Supabase Storage'a yüklenemedi (${uploadErr.message}). 'media' bucket'ının oluşturulduğundan emin olun.`
+        );
+      }
+
+      const { data: publicData } = supabase.storage.from('media').getPublicUrl(filePath);
+      sendJson(res, 200, { url: publicData.publicUrl, path: filePath });
+      return;
+    }
 
     // 1. DASHBOARD METRICS
     if (resource === 'dashboard') {
@@ -22,6 +111,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       const [
         usersRes,
         ordersRes,
+        productsRes,
+        activeProductsRes,
         pendingDepositsRes,
         pendingWithdrawsRes,
         todayOrdersRes,
@@ -29,6 +120,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       ] = await Promise.all([
         supabase.from('users').select('id', { count: 'exact', head: true }),
         supabase.from('orders').select('id', { count: 'exact', head: true }),
+        supabase.from('products').select('id', { count: 'exact', head: true }),
+        supabase.from('products').select('id', { count: 'exact', head: true }).eq('is_active', true),
         supabase
           .from('transactions')
           .select('id', { count: 'exact', head: true })
@@ -64,6 +157,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       sendJson(res, 200, {
         totalUsers: usersRes.count ?? 0,
         totalOrders: ordersRes.count ?? 0,
+        totalProducts: productsRes.count ?? 0,
+        activeProducts: activeProductsRes.count ?? 0,
         pendingDeposits: pendingDepositsRes.count ?? 0,
         pendingWithdrawals: pendingWithdrawsRes.count ?? 0,
         dailyVolume: Number((dailyOrderSum + dailyDepositSum).toFixed(2)),
@@ -77,15 +172,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         const { data, error } = await supabase
           .from('products')
           .select('*')
+          .order('sort_order', { ascending: true })
           .order('created_at', { ascending: false });
 
         if (error) throw new HttpError(500, 'Ürünler listelenemedi.');
         sendJson(res, 200, {
-          products: (data ?? []).map((p) => ({
-            ...p,
-            price: Number(p.price),
-            old_price: p.old_price !== null ? Number(p.old_price) : null,
-          })),
+          products: (data ?? []).map((p) => normalizeProduct(p as unknown as Record<string, unknown>)),
         });
         return;
       }
@@ -93,14 +185,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       if (req.method === 'POST') {
         const body = parseBody<{
           title?: string;
+          description?: string;
           image_url?: string;
           price?: number;
           old_price?: number | null;
           category?: string;
+          sort_order?: number;
           is_active?: boolean;
         }>(req);
 
         const title = (body.title ?? '').trim();
+        const description = (body.description ?? '').trim();
         const image_url = (body.image_url ?? '').trim();
         const price = Number(toNumber(body.price, -1).toFixed(2));
         const old_price =
@@ -108,25 +203,31 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
             ? Number(toNumber(body.old_price, 0).toFixed(2))
             : null;
         const category = (body.category ?? 'Genel').trim() || 'Genel';
+        const sort_order = Math.floor(toNumber(body.sort_order, 0));
         const is_active = body.is_active !== false;
 
         if (!title || !image_url || price < 0) {
-          throw new HttpError(400, 'Ürün başlığı, görsel URL ve geçerli fiyat zorunludur.');
+          throw new HttpError(400, 'Ürün başlığı, görsel ve geçerli fiyat zorunludur.');
         }
 
         const { data, error } = await supabase
           .from('products')
-          .insert({ title, image_url, price, old_price, category, is_active })
+          .insert({
+            title,
+            description,
+            image_url,
+            price,
+            old_price,
+            category,
+            sort_order,
+            is_active,
+          })
           .select('*')
           .single();
 
-        if (error || !data) throw new HttpError(500, 'Ürün eklenemedi.');
+        if (error || !data) throw new HttpError(500, error?.message || 'Ürün eklenemedi.');
         sendJson(res, 201, {
-          product: {
-            ...data,
-            price: Number(data.price),
-            old_price: data.old_price !== null ? Number(data.old_price) : null,
-          },
+          product: normalizeProduct(data as unknown as Record<string, unknown>),
         });
         return;
       }
@@ -135,10 +236,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         const body = parseBody<{
           id?: string;
           title?: string;
+          description?: string;
           image_url?: string;
           price?: number;
           old_price?: number | null;
           category?: string;
+          sort_order?: number;
           is_active?: boolean;
         }>(req);
 
@@ -146,8 +249,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
 
         const updates: Record<string, unknown> = {};
         if (body.title !== undefined) updates.title = body.title.trim();
+        if (body.description !== undefined) updates.description = body.description.trim();
         if (body.image_url !== undefined) updates.image_url = body.image_url.trim();
-        if (body.price !== undefined) updates.price = Number(toNumber(body.price, 0).toFixed(2));
+        if (body.price !== undefined) {
+          const nextPrice = Number(toNumber(body.price, -1).toFixed(2));
+          if (nextPrice < 0) throw new HttpError(400, 'Fiyat sıfırdan küçük olamaz.');
+          updates.price = nextPrice;
+        }
         if (body.old_price !== undefined) {
           updates.old_price =
             body.old_price === null || String(body.old_price) === ''
@@ -155,6 +263,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
               : Number(toNumber(body.old_price, 0).toFixed(2));
         }
         if (body.category !== undefined) updates.category = body.category.trim() || 'Genel';
+        if (body.sort_order !== undefined) {
+          updates.sort_order = Math.floor(toNumber(body.sort_order, 0));
+        }
         if (body.is_active !== undefined) updates.is_active = Boolean(body.is_active);
 
         const { data, error } = await supabase
@@ -164,13 +275,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
           .select('*')
           .single();
 
-        if (error || !data) throw new HttpError(500, 'Ürün güncellenemedi.');
+        if (error || !data) throw new HttpError(500, error?.message || 'Ürün güncellenemedi.');
         sendJson(res, 200, {
-          product: {
-            ...data,
-            price: Number(data.price),
-            old_price: data.old_price !== null ? Number(data.old_price) : null,
-          },
+          product: normalizeProduct(data as unknown as Record<string, unknown>),
         });
         return;
       }
@@ -255,36 +362,58 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       throw new HttpError(405, 'Desteklenmeyen HTTP metodu.');
     }
 
-    // 4. USER MANAGEMENT
+    // 4. USER MANAGEMENT (Search by ID/Name/Email/Phone + Full Edit + Dual Balance Modes + Fund Log)
     if (resource === 'users') {
       if (req.method === 'GET') {
-        const search = typeof req.query.search === 'string' ? req.query.search.trim() : '';
-        let query = supabase
+        const search = typeof req.query.search === 'string' ? req.query.search.trim().toLowerCase() : '';
+        const { data, error } = await supabase
           .from('users')
           .select(USER_PUBLIC_COLUMNS)
           .order('created_at', { ascending: false })
-          .limit(200);
+          .limit(500);
 
-        if (search) {
-          query = query.or(`username.ilike.%${search}%,invite_code.ilike.%${search}%`);
-        }
-
-        const { data, error } = await query;
         if (error) throw new HttpError(500, 'Üyeler listelenemedi.');
 
-        sendJson(res, 200, {
-          users: (data ?? []).map((u) => normalizeUser(u as unknown as Record<string, unknown>)),
-        });
+        let list = (data ?? []).map((u) => normalizeUser(u as unknown as Record<string, unknown>));
+
+        if (search) {
+          list = list.filter((u) => {
+            const fullName = `${u.first_name} ${u.last_name}`.trim().toLowerCase();
+            return (
+              u.id.toLowerCase().includes(search) ||
+              u.username.toLowerCase().includes(search) ||
+              fullName.includes(search) ||
+              u.email.toLowerCase().includes(search) ||
+              u.phone.toLowerCase().includes(search) ||
+              u.invite_code.toLowerCase().includes(search)
+            );
+          });
+        }
+
+        sendJson(res, 200, { users: list });
         return;
       }
 
       if (req.method === 'PATCH') {
         const body = parseBody<{
           id?: string;
+          username?: string;
+          first_name?: string;
+          last_name?: string;
+          email?: string;
+          phone?: string;
+          role?: UserRole;
           balance?: number;
+          balanceMode?: 'none' | 'set' | 'adjust';
+          balanceValue?: number | string;
+          balanceNote?: string;
           vip_level?: number;
           reputation_score?: number;
           status?: 'active' | 'passive';
+          bank_holder_name?: string | null;
+          bank_name?: string | null;
+          bank_iban?: string | null;
+          shipping_address?: string | null;
         }>(req);
 
         if (!body.id) throw new HttpError(400, 'Kullanıcı kimliği zorunludur.');
@@ -298,13 +427,30 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         if (!current) throw new HttpError(404, 'Kullanıcı bulunamadı.');
 
         const updates: Record<string, unknown> = {};
-        let balanceDelta = 0;
 
-        if (body.balance !== undefined) {
-          const nextBal = Number(toNumber(body.balance, Number(current.balance)).toFixed(2));
-          if (nextBal < 0) throw new HttpError(400, 'Bakiye sıfırdan küçük olamaz.');
-          balanceDelta = Number((nextBal - Number(current.balance)).toFixed(2));
-          updates.balance = nextBal;
+        if (body.username !== undefined) {
+          const nextUsername = body.username.trim();
+          if (nextUsername.length < 3 || nextUsername.length > 40) {
+            throw new HttpError(400, 'Kullanıcı adı 3-40 karakter olmalıdır.');
+          }
+          if (nextUsername !== current.username) {
+            const { data: dup } = await supabase
+              .from('users')
+              .select('id')
+              .eq('username', nextUsername)
+              .neq('id', body.id)
+              .maybeSingle();
+            if (dup) throw new HttpError(409, 'Bu kullanıcı adı başka bir üye tarafından kullanılıyor.');
+            updates.username = nextUsername;
+          }
+        }
+
+        if (body.first_name !== undefined) updates.first_name = body.first_name.trim();
+        if (body.last_name !== undefined) updates.last_name = body.last_name.trim();
+        if (body.email !== undefined) updates.email = body.email.trim();
+        if (body.phone !== undefined) updates.phone = body.phone.trim();
+        if (body.role !== undefined && VALID_ROLES.includes(body.role)) {
+          updates.role = body.role;
         }
         if (body.vip_level !== undefined) {
           updates.vip_level = Math.max(0, Math.floor(toNumber(body.vip_level, 0)));
@@ -315,32 +461,132 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         if (body.status === 'active' || body.status === 'passive') {
           updates.status = body.status;
         }
+        if (body.bank_holder_name !== undefined) {
+          updates.bank_holder_name = body.bank_holder_name ? body.bank_holder_name.trim() : null;
+        }
+        if (body.bank_name !== undefined) {
+          updates.bank_name = body.bank_name ? body.bank_name.trim() : null;
+        }
+        if (body.bank_iban !== undefined) {
+          updates.bank_iban = body.bank_iban ? body.bank_iban.trim().toUpperCase() : null;
+        }
+        if (body.shipping_address !== undefined) {
+          updates.shipping_address = body.shipping_address ? body.shipping_address.trim() : null;
+        }
 
-        const { data: updated, error } = await supabase
-          .from('users')
-          .update(updates)
-          .eq('id', body.id)
-          .select(USER_PUBLIC_COLUMNS)
-          .single();
+        const currentBalance = Number(current.balance ?? 0);
+        let balanceDelta = 0;
+        let nextBalance = currentBalance;
+        let appliedMode: 'none' | 'set' | 'adjust' = 'none';
 
-        if (error || !updated) throw new HttpError(500, 'Üye güncellenemedi.');
+        if (body.balanceMode === 'set' && body.balanceValue !== undefined && String(body.balanceValue).trim() !== '') {
+          const target = Number(toNumber(body.balanceValue, NaN).toFixed(2));
+          if (!Number.isFinite(target) || target < 0) {
+            throw new HttpError(400, 'Hedef bakiye geçerli ve sıfırdan büyük veya eşit olmalıdır.');
+          }
+          nextBalance = target;
+          balanceDelta = Number((nextBalance - currentBalance).toFixed(2));
+          if (balanceDelta !== 0) {
+            updates.balance = nextBalance;
+            appliedMode = 'set';
+          }
+        } else if (
+          body.balanceMode === 'adjust' &&
+          body.balanceValue !== undefined &&
+          String(body.balanceValue).trim() !== ''
+        ) {
+          const delta = Number(toNumber(body.balanceValue, NaN).toFixed(2));
+          if (!Number.isFinite(delta) || delta === 0) {
+            throw new HttpError(400, 'Ekleme/çıkarma tutarı sıfırdan farklı geçerli bir sayı olmalıdır.');
+          }
+          nextBalance = Number((currentBalance + delta).toFixed(2));
+          if (nextBalance < 0) {
+            throw new HttpError(400, 'Bu işlem sonucunda bakiye sıfırın altına düşemez.');
+          }
+          balanceDelta = delta;
+          updates.balance = nextBalance;
+          appliedMode = 'adjust';
+        } else if (body.balanceMode === undefined && body.balance !== undefined) {
+          const target = Number(toNumber(body.balance, currentBalance).toFixed(2));
+          if (target < 0) throw new HttpError(400, 'Bakiye sıfırdan küçük olamaz.');
+          nextBalance = target;
+          balanceDelta = Number((nextBalance - currentBalance).toFixed(2));
+          if (balanceDelta !== 0) {
+            updates.balance = nextBalance;
+            appliedMode = 'set';
+          }
+        }
+
+        let updatedRow = current;
+        if (Object.keys(updates).length > 0) {
+          const { data: updated, error } = await supabase
+            .from('users')
+            .update(updates)
+            .eq('id', body.id)
+            .select(USER_PUBLIC_COLUMNS)
+            .single();
+
+          if (error || !updated) throw new HttpError(500, error?.message || 'Üye güncellenemedi.');
+          updatedRow = updated;
+        }
 
         if (balanceDelta !== 0) {
-          await supabase.from('fund_logs').insert({
+          const customNote = (body.balanceNote ?? '').trim();
+          const modeLabel =
+            appliedMode === 'set'
+              ? 'Bakiye Ayarı'
+              : balanceDelta > 0
+                ? 'Bakiye Ekleme'
+                : 'Bakiye Düşme';
+          const description = customNote
+            ? `Yönetici (${modeLabel}): ${customNote}`
+            : `Yönetici (${modeLabel})`;
+
+          const { error: logErr } = await supabase.from('fund_logs').insert({
             user_id: body.id,
             change_amount: balanceDelta,
-            balance_after: Number(updated.balance),
-            description: 'Yönetici bakiye düzenlemesi',
+            balance_after: Number(updatedRow.balance),
+            description,
           });
+          if (logErr) {
+            throw new HttpError(500, 'Bakiye güncellendi ancak işlem geçmişi (fund_logs) kaydedilemedi.');
+          }
         }
 
         sendJson(res, 200, {
-          user: normalizeUser(updated as unknown as Record<string, unknown>),
+          user: normalizeUser(updatedRow as unknown as Record<string, unknown>),
+          balanceChanged: balanceDelta !== 0,
+          balanceDelta,
         });
         return;
       }
 
       throw new HttpError(405, 'Desteklenmeyen HTTP metodu.');
+    }
+
+    // 4B. USER FUND LOGS (Admin audit view for a selected user)
+    if (resource === 'user-logs') {
+      if (req.method !== 'GET') throw new HttpError(405, 'Yalnızca GET desteklenir.');
+      const userId = typeof req.query.userId === 'string' ? req.query.userId.trim() : '';
+      if (!userId) throw new HttpError(400, 'Kullanıcı kimliği (userId) zorunludur.');
+
+      const { data, error } = await supabase
+        .from('fund_logs')
+        .select('*')
+        .eq('user_id', userId)
+        .order('created_at', { ascending: false })
+        .limit(50);
+
+      if (error) throw new HttpError(500, 'Üye işlem geçmişi alınamadı.');
+
+      sendJson(res, 200, {
+        logs: (data ?? []).map((row) => ({
+          ...row,
+          change_amount: Number(row.change_amount),
+          balance_after: Number(row.balance_after),
+        })),
+      });
+      return;
     }
 
     // 5. FINANCIAL APPROVALS (DEPOSITS & WITHDRAWALS)
@@ -485,7 +731,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       throw new HttpError(405, 'Desteklenmeyen HTTP metodu.');
     }
 
-    // 6. SYSTEM SETTINGS
+    // 6. SYSTEM & BRANDING SETTINGS
     if (resource === 'settings') {
       if (req.method === 'GET') {
         const { data, error } = await supabase.from('settings').select('key, value');
@@ -506,14 +752,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         }
 
         const rows = entries.map(([key, value]) => ({
-          key,
-          value: String(value ?? ''),
+          key: key.trim(),
+          value: String(value ?? '').trim(),
         }));
 
         const { error } = await supabase.from('settings').upsert(rows, { onConflict: 'key' });
         if (error) throw new HttpError(500, 'Sistem ayarları kaydedilemedi.');
 
-        sendJson(res, 200, { success: true, message: 'Sistem ayarları güncellendi.' });
+        sendJson(res, 200, { success: true, message: 'Sistem ve marka ayarları güncellendi.' });
         return;
       }
 

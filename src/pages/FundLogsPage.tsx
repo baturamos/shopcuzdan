@@ -26,10 +26,10 @@ export const FundLogsPage: React.FC = () => {
   }, [showToast]);
 
   return (
-    <AppShell>
+    <AppShell narrow>
       <SubPageHeader title="Ücret Kayıtları" backTo="/profile" />
 
-      <main className="p-3.5 space-y-2.5 flex-1">
+      <main className="p-3.5 md:px-0 space-y-2.5 flex-1">
         {loading ? (
           <div className="flex items-center justify-center py-20 text-gray-400">
             <Loader2 className="w-6 h-6 animate-spin text-[#111827]" />
@@ -47,21 +47,21 @@ export const FundLogsPage: React.FC = () => {
             return (
               <article
                 key={log.id}
-                className="bg-white rounded-2xl p-4 border border-gray-100 shadow-[0_1px_4px_rgba(0,0,0,0.03)] space-y-1.5"
+                className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-slate-300 transition space-y-1.5"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-[14px] font-bold text-[#111827]">
+                <div className="flex items-center justify-between gap-2 tabular-nums">
+                  <p className="text-[14px] font-bold text-slate-900">
                     Değişim Tutarı{' '}
-                    <span className={isPositive ? 'text-[#10B981]' : 'text-[#111827]'}>
-                      {formatFundChange(log.change_amount)}
+                    <span className={isPositive ? 'text-emerald-600' : 'text-red-600'}>
+                      {formatFundChange(log.change_amount)} TL
                     </span>
                   </p>
-                  <span className="text-[11px] text-gray-400">
+                  <span className="text-[11px] font-semibold text-slate-500">
                     Bakiye: {formatTL(log.balance_after)}
                   </span>
                 </div>
-                <p className="text-xs text-gray-600">{log.description}</p>
-                <p className="text-[11px] text-gray-400">{formatDateTime(log.created_at)}</p>
+                <p className="text-xs text-slate-600">{log.description}</p>
+                <p className="text-[11px] text-slate-400">{formatDateTime(log.created_at)}</p>
               </article>
             );
           })

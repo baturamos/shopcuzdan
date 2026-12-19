@@ -8,9 +8,10 @@ import { apiRequest } from '../utils/api';
 import { BRAND_NAME } from '../config/brand';
 
 export const InvitePage: React.FC = () => {
-  const { user } = useAuth();
+  const { user, settings } = useAuth();
   const { showToast } = useToast();
   const [invitedCount, setInvitedCount] = useState(0);
+  const siteName = settings.site_name?.trim() || BRAND_NAME;
 
   useEffect(() => {
     (async () => {
@@ -36,15 +37,15 @@ export const InvitePage: React.FC = () => {
   };
 
   return (
-    <AppShell>
+    <AppShell narrow>
       <SubPageHeader title="Davet Et" backTo="/profile" />
 
-      <main className="p-4 space-y-4">
-        <section className="rounded-2xl p-6 bg-gradient-to-br from-[#111827] to-[#1F2937] text-white text-center space-y-3 shadow-md">
+      <main className="p-4 md:px-0 space-y-4">
+        <section className="rounded-3xl p-6 bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0B1120] text-white text-center space-y-3 shadow-[0_12px_30px_rgba(15,23,42,0.16)] ring-1 ring-white/10">
           <div className="w-12 h-12 mx-auto rounded-2xl bg-white/10 flex items-center justify-center">
-            <Gift className="w-6 h-6 text-[#10B981]" />
+            <Gift className="w-6 h-6 text-emerald-400" />
           </div>
-          <h2 className="text-lg font-bold">Arkadaşlarını {BRAND_NAME}&apos;a Davet Et</h2>
+          <h2 className="text-lg font-bold">Arkadaşlarını {siteName}&apos;a Davet Et</h2>
           <p className="text-xs text-gray-300 leading-relaxed">
             Kişisel davet kodunuzu veya bağlantınızı paylaşarak arkadaşlarınızın platforma hızla
             katılmasını sağlayın.

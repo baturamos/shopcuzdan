@@ -1,6 +1,13 @@
+export type UserRole = 'user' | 'vip' | 'moderator' | 'admin';
+
 export interface User {
   id: string;
   username: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  phone: string;
+  role: UserRole;
   balance: number;
   pending_balance: number;
   reputation_score: number;
@@ -18,10 +25,12 @@ export interface User {
 export interface Product {
   id: string;
   title: string;
+  description: string;
   image_url: string;
   price: number;
   old_price: number | null;
   category: string;
+  sort_order: number;
   is_active: boolean;
   created_at: string;
 }
@@ -91,6 +100,11 @@ export interface FundLog {
 }
 
 export interface SystemSettings {
+  site_name?: string;
+  site_tagline?: string;
+  header_logo_url?: string;
+  auth_logo_url?: string;
+  favicon_url?: string;
   deposit_bank_name?: string;
   deposit_account_holder?: string;
   deposit_iban?: string;

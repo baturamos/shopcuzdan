@@ -3,9 +3,16 @@ import type { VercelRequest } from '@vercel/node';
 import { getSupabase } from './supabase.js';
 import { HttpError } from './http.js';
 
+export type UserRole = 'user' | 'vip' | 'moderator' | 'admin';
+
 export interface SafeUser {
   id: string;
   username: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  phone: string;
+  role: UserRole;
   balance: number;
   pending_balance: number;
   reputation_score: number;
@@ -21,7 +28,7 @@ export interface SafeUser {
 }
 
 export const USER_PUBLIC_COLUMNS =
-  'id, username, balance, pending_balance, reputation_score, vip_level, invite_code, invited_by, bank_holder_name, bank_name, bank_iban, shipping_address, status, created_at';
+  'id, username, first_name, last_name, email, phone, role, balance, pending_balance, reputation_score, vip_level, invite_code, invited_by, bank_holder_name, bank_name, bank_iban, shipping_address, status, created_at';
 
 function getJwtSecret(): string {
   const secret = process.env.JWT_SECRET;
@@ -105,9 +112,17 @@ export function verifyJwt(token: string): { sub: string; username: string; exp: 
 }
 
 export function normalizeUser(row: Record<string, unknown>): SafeUser {
+  const rawRole = String(row.role ?? 'user');
+  const role: UserRole =
+    rawRole === 'vip' || rawRole === 'moderator' || rawRole === 'admin' ? rawRole : 'user';
   return {
     id: String(row.id),
     username: String(row.username),
+    first_name: row.first_name ? String(row.first_name) : '',
+    last_name: row.last_name ? String(row.last_name) : '',
+    email: row.email ? String(row.email) : '',
+    phone: row.phone ? String(row.phone) : '',
+    role,
     balance: Number(row.balance ?? 0),
     pending_balance: Number(row.pending_balance ?? 0),
     reputation_score: Number(row.reputation_score ?? 100),

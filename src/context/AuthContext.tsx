@@ -1,6 +1,25 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { SystemSettings, User } from '../types';
 import { apiRequest, getAuthToken, setAuthToken } from '../utils/api';
+import { BRAND_NAME } from '../config/brand';
+
+function applyDocumentBranding(nextSettings: SystemSettings) {
+  const siteName = nextSettings.site_name?.trim() || BRAND_NAME;
+  document.title = `${siteName} - E-Ticaret, Sipariş & Cüzdan Platformu`;
+
+  const faviconUrl = nextSettings.favicon_url?.trim();
+  let link = document.querySelector<HTMLLinkElement>("link[rel~='icon']");
+  if (faviconUrl) {
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'icon';
+      document.head.appendChild(link);
+    }
+    link.href = faviconUrl;
+  } else if (link) {
+    link.removeAttribute('href');
+  }
+}
 
 interface AuthContextValue {
   user: User | null;
@@ -26,7 +45,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const refreshSettings = useCallback(async () => {
     try {
       const res = await apiRequest<{ settings: SystemSettings }>('/api/settings', { auth: false });
-      setSettings(res.settings ?? {});
+      const next = res.settings ?? {};
+      setSettings(next);
+      applyDocumentBranding(next);
     } catch {
       // ignore initial settings load error
     }

@@ -27,6 +27,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       sendJson(res, 200, {
         product: {
           ...data,
+          description: String(data.description ?? ''),
+          sort_order: Number(data.sort_order ?? 0),
           price: Number(data.price),
           old_price: data.old_price !== null ? Number(data.old_price) : null,
         },
@@ -43,6 +45,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       .from('products')
       .select('*', { count: 'exact' })
       .eq('is_active', true)
+      .order('sort_order', { ascending: true })
       .order('created_at', { ascending: false });
 
     if (category && category !== 'Tümü') {
@@ -60,6 +63,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
 
     const items = (data ?? []).map((p) => ({
       ...p,
+      description: String(p.description ?? ''),
+      sort_order: Number(p.sort_order ?? 0),
       price: Number(p.price),
       old_price: p.old_price !== null ? Number(p.old_price) : null,
     }));

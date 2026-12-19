@@ -26,10 +26,10 @@ export const WithdrawRecordsPage: React.FC = () => {
   }, [showToast]);
 
   return (
-    <AppShell>
+    <AppShell narrow>
       <SubPageHeader title="Para Çekme Kayıtları" backTo="/profile" />
 
-      <main className="p-3.5 space-y-2.5 flex-1">
+      <main className="p-3.5 md:px-0 space-y-2.5 flex-1">
         {loading ? (
           <div className="flex items-center justify-center py-20 text-gray-400">
             <Loader2 className="w-6 h-6 animate-spin text-[#111827]" />
@@ -45,11 +45,11 @@ export const WithdrawRecordsPage: React.FC = () => {
           records.map((rec) => (
             <article
               key={rec.id}
-              className="bg-white rounded-2xl p-4 border border-gray-100 shadow-[0_1px_4px_rgba(0,0,0,0.03)] space-y-2"
+              className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-slate-300 transition space-y-2.5"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-medium text-gray-700">Çekim Tutarı</span>
-                <span className="text-base font-extrabold text-[#111827]">
+                <span className="text-sm font-semibold text-slate-700">Çekim Tutarı</span>
+                <span className="text-base font-extrabold text-slate-900 tabular-nums">
                   {formatTL(rec.amount)}
                 </span>
               </div>

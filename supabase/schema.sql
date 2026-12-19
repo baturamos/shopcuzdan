@@ -8,6 +8,11 @@ CREATE EXTENSION IF NOT EXISTS pgcrypto;
 CREATE TABLE IF NOT EXISTS public.users (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   username TEXT NOT NULL UNIQUE,
+  first_name TEXT NOT NULL DEFAULT '',
+  last_name TEXT NOT NULL DEFAULT '',
+  email TEXT NOT NULL DEFAULT '',
+  phone TEXT NOT NULL DEFAULT '',
+  role TEXT NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'vip', 'moderator', 'admin')),
   password_hash TEXT NOT NULL,
   pay_password_hash TEXT NOT NULL,
   balance NUMERIC(14, 2) NOT NULL DEFAULT 0.00,
@@ -28,10 +33,12 @@ CREATE TABLE IF NOT EXISTS public.users (
 CREATE TABLE IF NOT EXISTS public.products (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   title TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
   image_url TEXT NOT NULL,
   price NUMERIC(14, 2) NOT NULL CHECK (price >= 0),
   old_price NUMERIC(14, 2) CHECK (old_price IS NULL OR old_price >= 0),
   category TEXT NOT NULL DEFAULT 'Genel',
+  sort_order INTEGER NOT NULL DEFAULT 0,
   is_active BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -95,6 +102,9 @@ CREATE TABLE IF NOT EXISTS public.settings (
 -- İNDEKSLER
 -- ============================================================================
 CREATE INDEX IF NOT EXISTS idx_products_active_created ON public.products (is_active, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_products_active_sort ON public.products (is_active, sort_order ASC, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_users_email ON public.users (email);
+CREATE INDEX IF NOT EXISTS idx_users_phone ON public.users (phone);
 CREATE INDEX IF NOT EXISTS idx_cart_items_user ON public.cart_items (user_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_orders_user_status ON public.orders (user_id, status, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_transactions_user_type ON public.transactions (user_id, type, created_at DESC);
@@ -119,6 +129,27 @@ BEGIN
     CREATE POLICY "Public read receipts"
       ON storage.objects FOR SELECT
       USING (bucket_id = 'receipts');
+  END IF;
+END $$;
+
+-- ============================================================================
+-- SUPABASE STORAGE: MEDYA BUCKET (Logo, Favicon ve Ürün Görselleri)
+-- ============================================================================
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('media', 'media', TRUE)
+ON CONFLICT (id) DO UPDATE SET public = TRUE;
+
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'storage'
+      AND tablename = 'objects'
+      AND policyname = 'Public read media'
+  ) THEN
+    CREATE POLICY "Public read media"
+      ON storage.objects FOR SELECT
+      USING (bucket_id = 'media');
   END IF;
 END $$;
 

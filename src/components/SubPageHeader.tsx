@@ -28,23 +28,23 @@ export const SubPageHeader: React.FC<SubPageHeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-20 bg-white border-b border-gray-100 h-13 px-3 flex items-center justify-between">
-      <div className="w-16 flex items-center">
+    <header className="sticky top-0 md:static z-20 bg-white/90 md:bg-transparent backdrop-blur-md md:backdrop-blur-none border-b border-slate-200/70 md:border-none h-14 px-3 md:px-0 md:pt-4 md:pb-1 flex items-center justify-between">
+      <div className="w-20 flex items-center">
         {showBack && (
           <button
             type="button"
             onClick={handleBack}
             aria-label="Geri"
-            className="w-9 h-9 -ml-1 rounded-full flex items-center justify-center text-[#111827] hover:bg-gray-100 active:scale-95 transition"
+            className="w-9 h-9 -ml-1 md:ml-0 rounded-xl md:bg-white md:border md:border-slate-200/80 md:shadow-2xs flex items-center justify-center text-slate-900 hover:bg-slate-100 active:scale-95 transition"
           >
-            <ChevronLeft className="w-6 h-6" />
+            <ChevronLeft className="w-5 h-5" />
           </button>
         )}
       </div>
-      <h1 className="text-[16px] font-semibold text-[#111827] truncate text-center flex-1">
+      <h1 className="text-[16px] md:text-lg font-bold text-slate-900 tracking-tight truncate text-center flex-1">
         {title}
       </h1>
-      <div className="w-16 flex items-center justify-end">{rightSlot}</div>
+      <div className="w-20 flex items-center justify-end">{rightSlot}</div>
     </header>
   );
 };

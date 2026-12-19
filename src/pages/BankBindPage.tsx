@@ -51,47 +51,47 @@ export const BankBindPage: React.FC = () => {
   };
 
   return (
-    <AppShell>
+    <AppShell narrow>
       <SubPageHeader title="Banka Hesabı Bağlama" backTo="/profile" />
 
-      <main className="p-4 space-y-4">
+      <main className="p-4 md:px-0 space-y-4">
         <div>
-          <h2 className="text-[16px] font-bold text-[#111827]">Banka Hesabı Bağlama:</h2>
-          <p className="text-xs text-gray-500 mt-1">Lütfen doğru bilgileri girin</p>
+          <h2 className="text-[16px] font-bold text-slate-900">Banka Hesabı Bağlama</h2>
+          <p className="text-xs text-slate-500 mt-0.5">Lütfen doğru ve güncel bilgilerinizi girin</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-[0_1px_4px_rgba(0,0,0,0.03)] space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-4">
             <label className="block">
-              <span className="text-xs font-medium text-gray-600">Yatırımcı Adı</span>
+              <span className="text-xs font-semibold text-slate-700">Yatırımcı Adı</span>
               <input
                 type="text"
                 value={bankHolderName}
                 onChange={(e) => setBankHolderName(e.target.value)}
-                placeholder="Adınızı girin"
-                className="mt-1.5 w-full pb-2.5 text-sm text-[#111827] placeholder:text-gray-400 border-b border-gray-200 focus:border-[#111827] outline-none transition bg-transparent"
+                placeholder="Adınızı ve soyadınızı girin"
+                className="mt-1.5 w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition"
               />
             </label>
 
             <label className="block">
-              <span className="text-xs font-medium text-gray-600">Banka Adı</span>
+              <span className="text-xs font-semibold text-slate-700">Banka Adı</span>
               <input
                 type="text"
                 value={bankName}
                 onChange={(e) => setBankName(e.target.value)}
                 placeholder="Banka adını girin"
-                className="mt-1.5 w-full pb-2.5 text-sm text-[#111827] placeholder:text-gray-400 border-b border-gray-200 focus:border-[#111827] outline-none transition bg-transparent"
+                className="mt-1.5 w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition"
               />
             </label>
 
             <label className="block">
-              <span className="text-xs font-medium text-gray-600">Hesap IBAN Numarası</span>
+              <span className="text-xs font-semibold text-slate-700">Hesap IBAN Numarası</span>
               <input
                 type="text"
                 value={bankIban}
                 onChange={(e) => setBankIban(e.target.value.toUpperCase())}
-                placeholder="Hesap numarası girin"
-                className="mt-1.5 w-full pb-2.5 text-sm font-mono text-[#111827] placeholder:font-sans placeholder:text-gray-400 border-b border-gray-200 focus:border-[#111827] outline-none transition bg-transparent uppercase"
+                placeholder="TR00 0000 0000 0000 0000 0000 00"
+                className="mt-1.5 w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 text-sm font-mono text-slate-900 placeholder:font-sans placeholder:text-slate-400 outline-none transition uppercase"
               />
             </label>
           </div>
@@ -99,16 +99,16 @@ export const BankBindPage: React.FC = () => {
           <button
             type="submit"
             disabled={saving}
-            className="w-full h-12 rounded-full bg-[#111827] text-white font-semibold text-sm hover:bg-black active:scale-[0.99] transition disabled:opacity-60"
+            className="w-full h-12 rounded-full bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 active:scale-[0.99] shadow-sm transition disabled:opacity-60"
           >
             {saving ? 'Kaydediliyor...' : 'Banka Hesabını Bağla'}
           </button>
         </form>
 
         {/* Uyarı Kartı */}
-        <section className="bg-white rounded-2xl p-4 border border-gray-100 shadow-[0_1px_4px_rgba(0,0,0,0.03)] space-y-1.5">
-          <h3 className="text-sm font-bold text-[#111827]">Uyarı</h3>
-          <p className="text-xs text-gray-500 leading-relaxed">
+        <section className="bg-white/80 rounded-2xl p-4 border border-slate-200/80 space-y-1.5">
+          <h3 className="text-xs font-bold text-slate-800">Güvenlik Uyarısı</h3>
+          <p className="text-xs text-slate-500 leading-relaxed">
             Lütfen gerçek hesap bilgilerini doğru bir şekilde girin. Yanlış bilgilerden kaynaklanan
             kayıplardan sorumlu değiliz.
           </p>

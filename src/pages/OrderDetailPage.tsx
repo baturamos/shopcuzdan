@@ -57,32 +57,32 @@ export const OrderDetailPage: React.FC = () => {
   };
 
   return (
-    <AppShell>
+    <AppShell narrow>
       <SubPageHeader title="Sipariş Detayları" backTo="/orders" />
 
       {loading ? (
-        <div className="flex-1 flex items-center justify-center py-20 text-gray-400">
-          <Loader2 className="w-6 h-6 animate-spin text-[#111827]" />
+        <div className="flex-1 flex items-center justify-center py-20 text-slate-400">
+          <Loader2 className="w-6 h-6 animate-spin text-slate-900" />
         </div>
       ) : !order ? (
-        <div className="p-6 text-center text-sm text-gray-500">Sipariş bulunamadı.</div>
+        <div className="p-6 text-center text-sm text-slate-500">Sipariş bulunamadı.</div>
       ) : (
-        <main className="p-3.5 space-y-3">
+        <main className="p-3.5 md:px-0 space-y-3.5">
           {/* Sipariş Numarası & Durum */}
-          <div className="bg-white rounded-2xl p-4 border border-gray-100 flex items-center justify-between text-xs">
+          <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex items-center justify-between text-xs">
             <div>
-              <p className="text-gray-400">Sipariş No</p>
-              <p className="font-mono font-semibold text-[#111827] mt-0.5">{order.order_no}</p>
-              <p className="text-[11px] text-gray-400 mt-0.5">
+              <p className="text-slate-400">Sipariş No</p>
+              <p className="font-mono font-bold text-slate-900 mt-0.5">{order.order_no}</p>
+              <p className="text-[11px] text-slate-400 mt-0.5">
                 {formatDateTime(order.created_at)}
               </p>
             </div>
             <span
               className={`px-3 py-1 rounded-full text-xs font-semibold ${
                 order.status === 'completed'
-                  ? 'bg-emerald-50 text-[#10B981]'
+                  ? 'bg-emerald-50 text-emerald-700'
                   : order.status === 'cancelled'
-                    ? 'bg-gray-100 text-gray-500'
+                    ? 'bg-slate-100 text-slate-500'
                     : 'bg-amber-50 text-amber-700'
               }`}
             >
@@ -91,10 +91,10 @@ export const OrderDetailPage: React.FC = () => {
           </div>
 
           {/* Ürün Özeti Kartı */}
-          <section className="bg-white rounded-2xl p-4 border border-gray-100 space-y-3">
-            <h2 className="text-sm font-bold text-[#111827]">Ürün Özeti</h2>
-            <div className="flex gap-3">
-              <div className="w-20 h-20 rounded-xl bg-gray-100 overflow-hidden shrink-0">
+          <section className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-3">
+            <h2 className="text-sm font-bold text-slate-900">Ürün Özeti</h2>
+            <div className="flex gap-3.5">
+              <div className="w-20 h-20 rounded-xl bg-slate-100 border border-slate-200/60 overflow-hidden shrink-0">
                 {order.product?.image_url && (
                   <img
                     src={order.product.image_url}
@@ -104,12 +104,12 @@ export const OrderDetailPage: React.FC = () => {
                 )}
               </div>
               <div className="flex-1 min-w-0 flex flex-col justify-between">
-                <p className="text-[13.5px] font-medium text-[#111827] leading-snug line-clamp-2">
+                <p className="text-[13.5px] font-semibold text-slate-900 leading-snug line-clamp-2">
                   {order.product?.title ?? 'Ürün'}
                 </p>
                 <div className="flex items-center justify-between mt-2">
-                  <span className="text-xs font-medium text-gray-500">x{order.quantity}</span>
-                  <span className="text-[15px] font-bold text-[#111827]">
+                  <span className="text-xs font-semibold text-slate-500">x{order.quantity}</span>
+                  <span className="text-[15px] font-extrabold text-slate-900 tabular-nums">
                     {formatTL(order.total_price)}
                   </span>
                 </div>
@@ -118,38 +118,38 @@ export const OrderDetailPage: React.FC = () => {
           </section>
 
           {/* Fiyat Dökümü Kartı */}
-          <section className="bg-white rounded-2xl p-4 border border-gray-100 space-y-2.5 text-sm">
-            <div className="flex items-center justify-between text-gray-600">
+          <section className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-2.5 text-sm tabular-nums">
+            <div className="flex items-center justify-between text-slate-600">
               <span>Ürün Fiyatı</span>
-              <span className="font-medium text-[#111827]">{formatTL(order.original_price)}</span>
+              <span className="font-semibold text-slate-900">{formatTL(order.original_price)}</span>
             </div>
-            <div className="flex items-center justify-between text-gray-600">
+            <div className="flex items-center justify-between text-slate-600">
               <span>Kargo</span>
-              <span className="font-medium text-[#111827]">{formatTL(order.shipping_fee)}</span>
+              <span className="font-semibold text-slate-900">{formatTL(order.shipping_fee)}</span>
             </div>
-            <div className="flex items-center justify-between text-gray-600">
+            <div className="flex items-center justify-between text-slate-600">
               <span>İndirimli Fiyat</span>
-              <span className="font-medium text-[#10B981]">
+              <span className="font-semibold text-emerald-600">
                 {order.discount_amount > 0 ? `-${formatTL(order.discount_amount)}` : formatTL(0)}
               </span>
             </div>
-            <div className="flex items-center justify-between pt-2.5 border-t border-gray-100">
-              <span className="font-bold text-[#111827]">Toplam Fiyat</span>
-              <span className="text-base font-extrabold text-[#111827]">
+            <div className="flex items-center justify-between pt-2.5 border-t border-slate-100">
+              <span className="font-bold text-slate-900">Toplam Fiyat</span>
+              <span className="text-base font-extrabold text-slate-900">
                 {formatTL(order.total_price)}
               </span>
             </div>
           </section>
 
           {/* Bakiye Özeti Kartı */}
-          <section className="bg-white rounded-2xl p-4 border border-gray-100 space-y-2.5 text-sm">
-            <div className="flex items-center justify-between text-gray-600">
+          <section className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-2.5 text-sm tabular-nums">
+            <div className="flex items-center justify-between text-slate-600">
               <span>Bakiye</span>
-              <span className="font-semibold text-[#111827]">{formatTL(balance)}</span>
+              <span className="font-semibold text-slate-900">{formatTL(balance)}</span>
             </div>
-            <div className="flex items-center justify-between text-gray-600">
+            <div className="flex items-center justify-between text-slate-600">
               <span>Bakiye Öde</span>
-              <span className="font-bold text-[#111827]">
+              <span className="font-bold text-slate-900">
                 {order.status === 'completed' ? formatTL(order.total_price) : formatTL(0)}
               </span>
             </div>
@@ -160,8 +160,8 @@ export const OrderDetailPage: React.FC = () => {
               <button
                 type="button"
                 disabled={paying}
-                onClick={handlePayNow}
-                className="w-full h-12 rounded-full bg-[#111827] text-white font-semibold text-sm hover:bg-black active:scale-[0.99] transition disabled:opacity-60"
+                onClick={() => void handlePayNow()}
+                className="w-full h-12 rounded-full bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 active:scale-[0.99] shadow-sm transition disabled:opacity-60"
               >
                 {paying ? 'Ödeme Yapılıyor...' : `Bakiye ile Öde (${formatTL(order.total_price)})`}
               </button>

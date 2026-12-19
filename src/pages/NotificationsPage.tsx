@@ -3,11 +3,14 @@ import { Bell, CheckCircle2, Info } from 'lucide-react';
 import { AppShell } from '../components/AppShell';
 import { SubPageHeader } from '../components/SubPageHeader';
 import { BRAND_NAME } from '../config/brand';
+import { useAuth } from '../context/AuthContext';
 import type { FundLog } from '../types';
 import { apiRequest } from '../utils/api';
 import { formatDateTime, formatFundChange } from '../utils/format';
 
 export const NotificationsPage: React.FC = () => {
+  const { settings } = useAuth();
+  const siteName = settings.site_name?.trim() || BRAND_NAME;
   const [recentLogs, setRecentLogs] = useState<FundLog[]>([]);
 
   useEffect(() => {
@@ -22,16 +25,16 @@ export const NotificationsPage: React.FC = () => {
   }, []);
 
   return (
-    <AppShell>
+    <AppShell narrow>
       <SubPageHeader title="Bildirimler" backTo="/profile" />
 
-      <main className="p-3.5 space-y-2.5">
-        <article className="bg-white rounded-2xl p-4 border border-gray-100 shadow-[0_1px_4px_rgba(0,0,0,0.03)] flex gap-3">
-          <span className="w-9 h-9 rounded-full bg-blue-50 text-[#2563EB] flex items-center justify-center shrink-0">
+      <main className="p-3.5 md:px-0 space-y-2.5">
+        <article className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex gap-3">
+          <span className="w-9 h-9 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
             <Info className="w-4 h-4" />
           </span>
           <div className="space-y-1">
-            <h3 className="text-sm font-bold text-[#111827]">{BRAND_NAME}&apos;a Hoş Geldiniz</h3>
+            <h3 className="text-sm font-bold text-slate-900">{siteName}&apos;a Hoş Geldiniz</h3>
             <p className="text-xs text-gray-500 leading-relaxed">
               Güvenli alışveriş ve hızlı bakiye çekimi için Kişisel Merkez menüsünden banka
               hesabınızı ve gönderim adresinizi kaydetmeyi unutmayın.

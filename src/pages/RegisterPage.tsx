@@ -17,9 +17,11 @@ export const RegisterPage: React.FC = () => {
   const [inviteCode, setInviteCode] = useState(searchParams.get('code') ?? '');
   const [submitting, setSubmitting] = useState(false);
 
-  const { loginWithToken } = useAuth();
+  const { loginWithToken, settings } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
+
+  const siteName = settings.site_name?.trim() || BRAND_NAME;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,82 +52,82 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <AppShell bgClass="bg-[#F5F6F8]">
+    <AppShell narrow hideDesktopHeader bgClass="bg-gradient-to-b from-slate-100/80 to-[#F4F6F9]">
       <div className="flex-1 flex flex-col justify-center px-5 py-8">
         <div className="flex flex-col items-center text-center mb-6">
-          <BrandLogo size="lg" className="mb-3" />
-          <h1 className="text-2xl font-extrabold text-[#111827] tracking-tight">{BRAND_NAME}</h1>
-          <p className="text-xs text-gray-500 mt-1">Hemen ücretsiz hesabınızı oluşturun</p>
+          <BrandLogo size="lg" variant="auth" className="mb-3" />
+          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">{siteName}</h1>
+          <p className="text-xs text-slate-500 mt-1">Hemen ücretsiz hesabınızı oluşturun</p>
         </div>
 
         <form
           onSubmit={handleSubmit}
-          className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 space-y-5"
+          className="bg-white rounded-3xl p-6 sm:p-7 shadow-[0_12px_36px_rgba(15,23,42,0.06)] border border-slate-200/80 space-y-5"
         >
           <div>
-            <h2 className="text-lg font-bold text-[#111827]">Kayıt Ol</h2>
-            <p className="text-xs text-gray-500 mt-0.5">
+            <h2 className="text-lg font-bold text-slate-900">Kayıt Ol</h2>
+            <p className="text-xs text-slate-500 mt-0.5">
               Alışveriş ve cüzdan işlemleri için bilgilerinizi belirleyin
             </p>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3.5">
             <label className="block">
-              <span className="text-xs font-medium text-gray-600">
+              <span className="text-xs font-semibold text-slate-700">
                 Telefon Numarası veya Kullanıcı Adı
               </span>
-              <div className="mt-1.5 flex items-center gap-2 border-b border-gray-200 focus-within:border-[#111827] pb-2 transition">
-                <Phone className="w-4 h-4 text-gray-400 shrink-0" />
+              <div className="mt-1.5 flex items-center gap-2.5 h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus-within:bg-white focus-within:border-slate-900 focus-within:ring-2 focus-within:ring-slate-900/10 transition">
+                <Phone className="w-4 h-4 text-slate-400 shrink-0" />
                 <input
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Örn: 05551234567 veya kullanici1"
-                  className="w-full text-sm text-[#111827] placeholder:text-gray-400 outline-none bg-transparent"
+                  className="w-full text-sm text-slate-900 placeholder:text-slate-400 outline-none bg-transparent"
                 />
               </div>
             </label>
 
             <label className="block">
-              <span className="text-xs font-medium text-gray-600">Giriş Şifresi</span>
-              <div className="mt-1.5 flex items-center gap-2 border-b border-gray-200 focus-within:border-[#111827] pb-2 transition">
-                <Lock className="w-4 h-4 text-gray-400 shrink-0" />
+              <span className="text-xs font-semibold text-slate-700">Giriş Şifresi</span>
+              <div className="mt-1.5 flex items-center gap-2.5 h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus-within:bg-white focus-within:border-slate-900 focus-within:ring-2 focus-within:ring-slate-900/10 transition">
+                <Lock className="w-4 h-4 text-slate-400 shrink-0" />
                 <input
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="En az 6 karakter"
-                  className="w-full text-sm text-[#111827] placeholder:text-gray-400 outline-none bg-transparent"
+                  className="w-full text-sm text-slate-900 placeholder:text-slate-400 outline-none bg-transparent"
                 />
               </div>
             </label>
 
             <label className="block">
-              <span className="text-xs font-medium text-gray-600">Ödeme / Çekim Şifresi</span>
-              <div className="mt-1.5 flex items-center gap-2 border-b border-gray-200 focus-within:border-[#111827] pb-2 transition">
-                <KeyRound className="w-4 h-4 text-gray-400 shrink-0" />
+              <span className="text-xs font-semibold text-slate-700">Ödeme / Çekim Şifresi</span>
+              <div className="mt-1.5 flex items-center gap-2.5 h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus-within:bg-white focus-within:border-slate-900 focus-within:ring-2 focus-within:ring-slate-900/10 transition">
+                <KeyRound className="w-4 h-4 text-slate-400 shrink-0" />
                 <input
                   type="password"
                   value={payPassword}
                   onChange={(e) => setPayPassword(e.target.value)}
                   placeholder="En az 4 karakter (para çekiminde kullanılır)"
-                  className="w-full text-sm text-[#111827] placeholder:text-gray-400 outline-none bg-transparent"
+                  className="w-full text-sm text-slate-900 placeholder:text-slate-400 outline-none bg-transparent"
                 />
               </div>
             </label>
 
             <label className="block">
-              <span className="text-xs font-medium text-gray-600">
-                Davet Kodu <span className="text-gray-400">(Opsiyonel)</span>
+              <span className="text-xs font-semibold text-slate-700">
+                Davet Kodu <span className="text-slate-400 font-normal">(Opsiyonel)</span>
               </span>
-              <div className="mt-1.5 flex items-center gap-2 border-b border-gray-200 focus-within:border-[#111827] pb-2 transition">
-                <Gift className="w-4 h-4 text-gray-400 shrink-0" />
+              <div className="mt-1.5 flex items-center gap-2.5 h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus-within:bg-white focus-within:border-slate-900 focus-within:ring-2 focus-within:ring-slate-900/10 transition">
+                <Gift className="w-4 h-4 text-slate-400 shrink-0" />
                 <input
                   type="text"
                   value={inviteCode}
                   onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
                   placeholder="Varsa davet kodunu girin"
-                  className="w-full text-sm text-[#111827] placeholder:text-gray-400 outline-none bg-transparent uppercase"
+                  className="w-full text-sm text-slate-900 placeholder:text-slate-400 outline-none bg-transparent uppercase"
                 />
               </div>
             </label>
@@ -134,14 +136,14 @@ export const RegisterPage: React.FC = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full h-12 rounded-full bg-[#111827] text-white font-semibold text-sm hover:bg-black active:scale-[0.99] transition disabled:opacity-60"
+            className="w-full h-12 rounded-full bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 active:scale-[0.99] shadow-sm transition disabled:opacity-60"
           >
             {submitting ? 'Kayıt Oluşturuluyor...' : 'Kayıt Ol'}
           </button>
 
-          <div className="text-center text-xs text-gray-500 pt-1">
+          <div className="text-center text-xs text-slate-500 pt-1">
             Zaten hesabınız var mı?{' '}
-            <Link to="/login" className="font-semibold text-[#2563EB] hover:underline">
+            <Link to="/login" className="font-semibold text-blue-600 hover:underline">
               Giriş Yap
             </Link>
           </div>

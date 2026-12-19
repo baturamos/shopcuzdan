@@ -3,6 +3,11 @@ import { getSupabase } from './_lib/supabase.js';
 import { HttpError, handleError, handlePreflight, sendJson } from './_lib/http.js';
 
 const PUBLIC_KEYS = [
+  'site_name',
+  'site_tagline',
+  'header_logo_url',
+  'auth_logo_url',
+  'favicon_url',
   'deposit_bank_name',
   'deposit_account_holder',
   'deposit_iban',
