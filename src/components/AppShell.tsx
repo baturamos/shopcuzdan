@@ -88,18 +88,18 @@ export const AppShell: React.FC<AppShellProps> = ({
 
             {/* Geniş Arama Çubuğu */}
             <form onSubmit={handleSearch} className="flex-1 max-w-2xl">
-              <div className="relative flex items-center group">
-                <Search className="w-4 h-4 text-neutral-400 group-focus-within:text-[#FF6000] absolute left-4 pointer-events-none transition-colors" />
+              <div className="flex items-center h-12 rounded-2xl border-2 border-neutral-200 hover:border-neutral-300 focus-within:border-[#FF6000] bg-neutral-50/70 focus-within:bg-white focus-within:ring-4 focus-within:ring-[#FF6000]/12 transition-all p-1 pl-4 gap-2">
+                <Search className="w-4 h-4 text-neutral-400 shrink-0" />
                 <input
                   type="text"
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   placeholder="Ürün, kategori veya marka ara..."
-                  className="w-full h-12 pl-11 pr-28 rounded-2xl border-2 border-neutral-200 hover:border-neutral-300 focus:border-[#FF6000] bg-neutral-50/70 focus:bg-white text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-4 focus:ring-[#FF6000]/12 transition-all"
+                  className="w-full h-full bg-transparent text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="btn-luxury absolute right-1.5 top-1.5 bottom-1.5 px-6 rounded-xl bg-gradient-to-r from-[#FF6000] to-[#FF7A00] hover:from-[#E55600] hover:to-[#FF6000] text-white text-xs font-extrabold tracking-wide shadow-sm"
+                  className="btn-luxury relative shrink-0 h-full px-6 rounded-xl bg-gradient-to-r from-[#FF6000] to-[#FF7A00] hover:from-[#E55600] hover:to-[#FF6000] text-white text-xs font-extrabold tracking-wide shadow-sm"
                 >
                   ARA
                 </button>
@@ -211,3 +211,4 @@ export const AppShell: React.FC<AppShellProps> = ({
     </div>
   );
 };
+
