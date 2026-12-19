@@ -30,7 +30,7 @@ export const NotificationsPage: React.FC = () => {
 
       <main className="p-3.5 md:px-0 space-y-2.5">
         <article className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex gap-3">
-          <span className="w-9 h-9 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+          <span className="w-9 h-9 rounded-full bg-blue-50 text-[#FF6000] flex items-center justify-center shrink-0">
             <Info className="w-4 h-4" />
           </span>
           <div className="space-y-1">

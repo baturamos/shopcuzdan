@@ -96,7 +96,7 @@ const ROLE_BADGE_CLASSES: Record<UserRole, string> = {
   user: 'bg-slate-100 text-slate-700',
   vip: 'bg-amber-50 text-amber-700 ring-1 ring-amber-200/70',
   moderator: 'bg-blue-50 text-blue-700 ring-1 ring-blue-200/70',
-  admin: 'bg-slate-900 text-white',
+  admin: 'bg-[#FF6000] text-white',
 };
 
 export const AdminPage: React.FC = () => {
@@ -635,14 +635,14 @@ export const AdminPage: React.FC = () => {
               onChange={(e) => setPasswordInput(e.target.value)}
               placeholder="••••••••••••"
               autoFocus
-              className="mt-1.5 w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 outline-none text-sm transition"
+              className="mt-1.5 w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] focus:ring-2 focus:ring-[#FF6000]/20 outline-none text-sm transition"
             />
           </label>
 
           <button
             type="submit"
             disabled={loggingIn}
-            className="w-full h-11 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 active:scale-[0.99] transition shadow-sm disabled:opacity-60"
+            className="w-full h-11 rounded-xl bg-[#FF6000] text-white font-semibold text-sm hover:bg-[#E55600] active:scale-[0.99] transition shadow-sm disabled:opacity-60"
           >
             {loggingIn ? 'Doğrulanıyor...' : 'Panele Giriş Yap'}
           </button>
@@ -689,7 +689,7 @@ export const AdminPage: React.FC = () => {
               <h1 className="text-sm font-bold text-slate-900 tracking-tight">
                 {siteDisplayName}
               </h1>
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-900 text-white">
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FF6000] text-white">
                 Admin
               </span>
             </div>
@@ -737,7 +737,7 @@ export const AdminPage: React.FC = () => {
                 onClick={() => setActiveTab(item.key)}
                 className={`shrink-0 flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${
                   isActive
-                    ? 'bg-slate-900 text-white shadow-[0_6px_16px_rgba(15,23,42,0.16)]'
+                    ? 'bg-[#FF6000] text-white shadow-[0_6px_16px_rgba(15,23,42,0.16)]'
                     : 'bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 border border-slate-200/70'
                 }`}
               >
@@ -803,9 +803,9 @@ export const AdminPage: React.FC = () => {
                     label: 'Bekleyen Yükleme',
                     value: String(stats.pendingDeposits),
                     sub: 'Onay bekleyen dekont',
-                    accent: 'text-blue-600',
+                    accent: 'text-[#FF6000]',
                     icon: Wallet,
-                    iconBg: 'bg-blue-50 text-blue-600',
+                    iconBg: 'bg-blue-50 text-[#FF6000]',
                   },
                   {
                     label: 'Bekleyen Çekim',
@@ -856,7 +856,7 @@ export const AdminPage: React.FC = () => {
                   onClick={() => setActiveTab('settings')}
                   className="bg-white rounded-2xl p-4 border border-slate-200/80 hover:border-slate-300 hover:shadow-sm transition text-left flex items-center gap-3.5"
                 >
-                  <span className="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-xl bg-[#FF6000] text-white flex items-center justify-center shrink-0">
                     <ImageIcon className="w-5 h-5" />
                   </span>
                   <div>
@@ -869,7 +869,7 @@ export const AdminPage: React.FC = () => {
                   onClick={() => setActiveTab('products')}
                   className="bg-white rounded-2xl p-4 border border-slate-200/80 hover:border-slate-300 hover:shadow-sm transition text-left flex items-center gap-3.5"
                 >
-                  <span className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-xl bg-[#FF6000] text-white flex items-center justify-center shrink-0">
                     <Package className="w-5 h-5" />
                   </span>
                   <div>
@@ -912,7 +912,7 @@ export const AdminPage: React.FC = () => {
                 <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
                     <div className="flex items-center gap-2.5">
-                      <span className="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center">
+                      <span className="w-9 h-9 rounded-xl bg-[#FF6000] text-white flex items-center justify-center">
                         <Sparkles className="w-4 h-4" />
                       </span>
                       <div>
@@ -951,7 +951,7 @@ export const AdminPage: React.FC = () => {
                           setSettingsForm((s) => ({ ...s, site_name: e.target.value }))
                         }
                         placeholder={BRAND_NAME}
-                        className="mt-1.5 w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 text-sm outline-none transition"
+                        className="mt-1.5 w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] focus:ring-2 focus:ring-[#FF6000]/20 text-sm outline-none transition"
                       />
                     </label>
 
@@ -964,7 +964,7 @@ export const AdminPage: React.FC = () => {
                           setSettingsForm((s) => ({ ...s, site_tagline: e.target.value }))
                         }
                         placeholder={BRAND_TAGLINE}
-                        className="mt-1.5 w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 text-sm outline-none transition"
+                        className="mt-1.5 w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] focus:ring-2 focus:ring-[#FF6000]/20 text-sm outline-none transition"
                       />
                     </label>
                   </div>
@@ -1025,7 +1025,7 @@ export const AdminPage: React.FC = () => {
                         onChange={(e) =>
                           setSettingsForm((s) => ({ ...s, deposit_bank_name: e.target.value }))
                         }
-                        className="mt-1.5 w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 text-sm outline-none transition"
+                        className="mt-1.5 w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] focus:ring-2 focus:ring-[#FF6000]/20 text-sm outline-none transition"
                       />
                     </label>
 
@@ -1040,7 +1040,7 @@ export const AdminPage: React.FC = () => {
                             deposit_account_holder: e.target.value,
                           }))
                         }
-                        className="mt-1.5 w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 text-sm outline-none transition"
+                        className="mt-1.5 w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] focus:ring-2 focus:ring-[#FF6000]/20 text-sm outline-none transition"
                       />
                     </label>
                   </div>
@@ -1056,7 +1056,7 @@ export const AdminPage: React.FC = () => {
                         onChange={(e) =>
                           setSettingsForm((s) => ({ ...s, deposit_iban: e.target.value }))
                         }
-                        className="mt-1.5 w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 text-sm font-mono outline-none transition"
+                        className="mt-1.5 w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] focus:ring-2 focus:ring-[#FF6000]/20 text-sm font-mono outline-none transition"
                       />
                     </label>
 
@@ -1071,7 +1071,7 @@ export const AdminPage: React.FC = () => {
                           setSettingsForm((s) => ({ ...s, support_url: e.target.value }))
                         }
                         placeholder="https://wa.me/905550000000"
-                        className="mt-1.5 w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 text-sm outline-none transition"
+                        className="mt-1.5 w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] focus:ring-2 focus:ring-[#FF6000]/20 text-sm outline-none transition"
                       />
                     </label>
                   </div>
@@ -1084,7 +1084,7 @@ export const AdminPage: React.FC = () => {
                       onChange={(e) =>
                         setSettingsForm((s) => ({ ...s, about_us: e.target.value }))
                       }
-                      className="mt-1.5 w-full p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 text-sm outline-none transition"
+                      className="mt-1.5 w-full p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] focus:ring-2 focus:ring-[#FF6000]/20 text-sm outline-none transition"
                     />
                   </label>
 
@@ -1098,7 +1098,7 @@ export const AdminPage: React.FC = () => {
                       onChange={(e) =>
                         setSettingsForm((s) => ({ ...s, faq_json: e.target.value }))
                       }
-                      className="mt-1.5 w-full p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 text-xs font-mono outline-none transition"
+                      className="mt-1.5 w-full p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] focus:ring-2 focus:ring-[#FF6000]/20 text-xs font-mono outline-none transition"
                     />
                   </label>
                 </div>
@@ -1107,7 +1107,7 @@ export const AdminPage: React.FC = () => {
                   <button
                     type="submit"
                     disabled={savingSettings}
-                    className="h-11 px-7 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 active:scale-[0.99] shadow-sm transition disabled:opacity-60 inline-flex items-center gap-2"
+                    className="h-11 px-7 rounded-xl bg-[#FF6000] text-white text-sm font-semibold hover:bg-[#E55600] active:scale-[0.99] shadow-sm transition disabled:opacity-60 inline-flex items-center gap-2"
                   >
                     {savingSettings && <Loader2 className="w-4 h-4 animate-spin" />}
                     {savingSettings ? 'Kaydediliyor...' : 'Tüm Site & Logo Ayarlarını Kaydet'}
@@ -1132,7 +1132,7 @@ export const AdminPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={openCreateProduct}
-                  className="h-10 px-4 rounded-xl bg-slate-900 text-white text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-slate-800 active:scale-[0.99] shadow-sm transition"
+                  className="h-10 px-4 rounded-xl bg-[#FF6000] text-white text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-[#E55600] active:scale-[0.99] shadow-sm transition"
                 >
                   <Plus className="w-4 h-4" />
                   Yeni Ürün Ekle
@@ -1148,7 +1148,7 @@ export const AdminPage: React.FC = () => {
                     value={productSearch}
                     onChange={(e) => setProductSearch(e.target.value)}
                     placeholder="Ürün adı, açıklama veya kategori ara..."
-                    className="w-full h-9 pl-9 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:bg-white focus:border-slate-900 outline-none transition"
+                    className="w-full h-9 pl-9 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:bg-white focus:border-[#FF6000] outline-none transition"
                   />
                 </div>
                 <div className="inline-flex bg-slate-100 rounded-xl p-1 text-xs">
@@ -1311,7 +1311,7 @@ export const AdminPage: React.FC = () => {
                     value={userSearch}
                     onChange={(e) => setUserSearch(e.target.value)}
                     placeholder="Ad, soyad, kullanıcı adı, e-posta, telefon veya ID..."
-                    className="w-full h-9 pl-9 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:bg-white focus:border-slate-900 outline-none transition"
+                    className="w-full h-9 pl-9 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:bg-white focus:border-[#FF6000] outline-none transition"
                   />
                 </div>
 
@@ -1330,7 +1330,7 @@ export const AdminPage: React.FC = () => {
                       onClick={() => setUserRoleFilter(chip.key)}
                       className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
                         userRoleFilter === chip.key
-                          ? 'bg-slate-900 text-white'
+                          ? 'bg-[#FF6000] text-white'
                           : 'bg-slate-100 text-slate-600 hover:text-slate-900'
                       }`}
                     >
@@ -1368,7 +1368,7 @@ export const AdminPage: React.FC = () => {
                             <tr key={u.id} className="hover:bg-slate-50/70 transition">
                               <td className="py-3 px-4">
                                 <div className="flex items-center gap-3 min-w-[200px]">
-                                  <div className="w-9 h-9 rounded-xl bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0">
+                                  <div className="w-9 h-9 rounded-xl bg-[#FF6000] text-white text-xs font-bold flex items-center justify-center shrink-0">
                                     {initials}
                                   </div>
                                   <div className="min-w-0">
@@ -1516,7 +1516,7 @@ export const AdminPage: React.FC = () => {
                               <select
                                 value={o.status}
                                 onChange={(e) => void handleUpdateOrderStatus(o.id, e.target.value)}
-                                className="h-8 px-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold outline-none focus:border-slate-900 transition"
+                                className="h-8 px-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold outline-none focus:border-[#FF6000] transition"
                               >
                                 <option value="pending">{getOrderStatusLabel('pending')}</option>
                                 <option value="completed">{getOrderStatusLabel('completed')}</option>
@@ -1554,7 +1554,7 @@ export const AdminPage: React.FC = () => {
                     onClick={() => setFinanceSubTab('deposit')}
                     className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition ${
                       financeSubTab === 'deposit'
-                        ? 'bg-slate-900 text-white'
+                        ? 'bg-[#FF6000] text-white'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
@@ -1565,7 +1565,7 @@ export const AdminPage: React.FC = () => {
                     onClick={() => setFinanceSubTab('withdraw')}
                     className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition ${
                       financeSubTab === 'withdraw'
-                        ? 'bg-slate-900 text-white'
+                        ? 'bg-[#FF6000] text-white'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
@@ -1623,7 +1623,7 @@ export const AdminPage: React.FC = () => {
                                       <button
                                         type="button"
                                         onClick={() => setPreviewReceipt(tx.receipt_url)}
-                                        className="inline-flex items-center gap-1 text-blue-600 font-semibold hover:underline"
+                                        className="inline-flex items-center gap-1 text-[#FF6000] font-semibold hover:underline"
                                       >
                                         <Eye className="w-3.5 h-3.5" />
                                         Dekontu Gör
@@ -1738,7 +1738,7 @@ export const AdminPage: React.FC = () => {
                 value={productForm.title}
                 onChange={(e) => setProductForm((f) => ({ ...f, title: e.target.value }))}
                 placeholder="Örn: Apple Watch Ultra 2 Titanyum Kasa"
-                className="mt-1.5 w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 text-sm outline-none transition"
+                className="mt-1.5 w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] text-sm outline-none transition"
               />
             </label>
 
@@ -1749,7 +1749,7 @@ export const AdminPage: React.FC = () => {
                 value={productForm.description}
                 onChange={(e) => setProductForm((f) => ({ ...f, description: e.target.value }))}
                 placeholder="Ürünün öne çıkan özellikleri, garanti veya teslimat detayları..."
-                className="mt-1.5 w-full p-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 text-sm outline-none transition resize-none"
+                className="mt-1.5 w-full p-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] text-sm outline-none transition resize-none"
               />
             </label>
 
@@ -1763,7 +1763,7 @@ export const AdminPage: React.FC = () => {
                   required
                   value={productForm.price}
                   onChange={(e) => setProductForm((f) => ({ ...f, price: e.target.value }))}
-                  className="mt-1.5 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 text-sm outline-none transition"
+                  className="mt-1.5 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] text-sm outline-none transition"
                 />
               </label>
 
@@ -1776,7 +1776,7 @@ export const AdminPage: React.FC = () => {
                   value={productForm.old_price}
                   onChange={(e) => setProductForm((f) => ({ ...f, old_price: e.target.value }))}
                   placeholder="Opsiyonel"
-                  className="mt-1.5 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 text-sm outline-none transition"
+                  className="mt-1.5 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] text-sm outline-none transition"
                 />
               </label>
 
@@ -1787,7 +1787,7 @@ export const AdminPage: React.FC = () => {
                   step="1"
                   value={productForm.sort_order}
                   onChange={(e) => setProductForm((f) => ({ ...f, sort_order: e.target.value }))}
-                  className="mt-1.5 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 text-sm outline-none transition"
+                  className="mt-1.5 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] text-sm outline-none transition"
                 />
               </label>
             </div>
@@ -1800,7 +1800,7 @@ export const AdminPage: React.FC = () => {
                   list="product-categories-list"
                   value={productForm.category}
                   onChange={(e) => setProductForm((f) => ({ ...f, category: e.target.value }))}
-                  className="mt-1.5 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 text-sm outline-none transition"
+                  className="mt-1.5 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] text-sm outline-none transition"
                 />
                 <datalist id="product-categories-list">
                   {existingCategories.map((cat) => (
@@ -1833,7 +1833,7 @@ export const AdminPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={savingProduct}
-                className="h-10 px-5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 disabled:opacity-60 transition inline-flex items-center gap-1.5"
+                className="h-10 px-5 rounded-xl bg-[#FF6000] text-white text-xs font-semibold hover:bg-[#E55600] disabled:opacity-60 transition inline-flex items-center gap-1.5"
               >
                 {savingProduct && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 {savingProduct ? 'Kaydediliyor...' : 'Ürünü Kaydet'}
@@ -1900,7 +1900,7 @@ export const AdminPage: React.FC = () => {
                     onClick={() => setUserModalTab(tab.key)}
                     className={`pb-2.5 px-3 text-xs font-semibold border-b-2 inline-flex items-center gap-1.5 transition ${
                       active
-                        ? 'border-slate-900 text-slate-900'
+                        ? 'border-[#FF6000] text-slate-900'
                         : 'border-transparent text-slate-500 hover:text-slate-800'
                     }`}
                   >
@@ -1926,7 +1926,7 @@ export const AdminPage: React.FC = () => {
                           setUserForm((f) => ({ ...f, first_name: e.target.value }))
                         }
                         placeholder="Ad"
-                        className="mt-1 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 text-sm outline-none transition"
+                        className="mt-1 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] text-sm outline-none transition"
                       />
                     </label>
                     <label className="block">
@@ -1938,7 +1938,7 @@ export const AdminPage: React.FC = () => {
                           setUserForm((f) => ({ ...f, last_name: e.target.value }))
                         }
                         placeholder="Soyad"
-                        className="mt-1 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 text-sm outline-none transition"
+                        className="mt-1 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] text-sm outline-none transition"
                       />
                     </label>
                   </div>
@@ -1953,7 +1953,7 @@ export const AdminPage: React.FC = () => {
                         onChange={(e) =>
                           setUserForm((f) => ({ ...f, username: e.target.value }))
                         }
-                        className="mt-1 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 text-sm outline-none transition"
+                        className="mt-1 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] text-sm outline-none transition"
                       />
                     </label>
                     <label className="block">
@@ -1963,7 +1963,7 @@ export const AdminPage: React.FC = () => {
                         value={userForm.email}
                         onChange={(e) => setUserForm((f) => ({ ...f, email: e.target.value }))}
                         placeholder="ornek@mail.com"
-                        className="mt-1 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 text-sm outline-none transition"
+                        className="mt-1 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] text-sm outline-none transition"
                       />
                     </label>
                     <label className="block">
@@ -1973,7 +1973,7 @@ export const AdminPage: React.FC = () => {
                         value={userForm.phone}
                         onChange={(e) => setUserForm((f) => ({ ...f, phone: e.target.value }))}
                         placeholder="05XX XXX XX XX"
-                        className="mt-1 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 text-sm outline-none transition"
+                        className="mt-1 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] text-sm outline-none transition"
                       />
                     </label>
                   </div>
@@ -1986,7 +1986,7 @@ export const AdminPage: React.FC = () => {
                         onChange={(e) =>
                           setUserForm((f) => ({ ...f, role: e.target.value as UserRole }))
                         }
-                        className="mt-1 w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-slate-900"
+                        className="mt-1 w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#FF6000]"
                       >
                         <option value="user">Standart Üye</option>
                         <option value="vip">VIP Üye</option>
@@ -2005,7 +2005,7 @@ export const AdminPage: React.FC = () => {
                             status: e.target.value === 'passive' ? 'passive' : 'active',
                           }))
                         }
-                        className="mt-1 w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-slate-900"
+                        className="mt-1 w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-[#FF6000]"
                       >
                         <option value="active">Aktif</option>
                         <option value="passive">Pasif</option>
@@ -2021,7 +2021,7 @@ export const AdminPage: React.FC = () => {
                         onChange={(e) =>
                           setUserForm((f) => ({ ...f, vip_level: e.target.value }))
                         }
-                        className="mt-1 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 text-sm outline-none"
+                        className="mt-1 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] text-sm outline-none"
                       />
                     </label>
 
@@ -2034,7 +2034,7 @@ export const AdminPage: React.FC = () => {
                         onChange={(e) =>
                           setUserForm((f) => ({ ...f, reputation_score: e.target.value }))
                         }
-                        className="mt-1 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 text-sm outline-none"
+                        className="mt-1 w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] text-sm outline-none"
                       />
                     </label>
                   </div>
@@ -2050,7 +2050,7 @@ export const AdminPage: React.FC = () => {
                           onChange={(e) =>
                             setUserForm((f) => ({ ...f, bank_name: e.target.value }))
                           }
-                          className="mt-1 w-full h-9 px-3 rounded-xl border border-slate-200 text-xs outline-none focus:border-slate-900"
+                          className="mt-1 w-full h-9 px-3 rounded-xl border border-slate-200 text-xs outline-none focus:border-[#FF6000]"
                         />
                       </label>
                       <label className="block">
@@ -2061,7 +2061,7 @@ export const AdminPage: React.FC = () => {
                           onChange={(e) =>
                             setUserForm((f) => ({ ...f, bank_holder_name: e.target.value }))
                           }
-                          className="mt-1 w-full h-9 px-3 rounded-xl border border-slate-200 text-xs outline-none focus:border-slate-900"
+                          className="mt-1 w-full h-9 px-3 rounded-xl border border-slate-200 text-xs outline-none focus:border-[#FF6000]"
                         />
                       </label>
                     </div>
@@ -2073,7 +2073,7 @@ export const AdminPage: React.FC = () => {
                         onChange={(e) =>
                           setUserForm((f) => ({ ...f, bank_iban: e.target.value.toUpperCase() }))
                         }
-                        className="mt-1 w-full h-9 px-3 rounded-xl border border-slate-200 text-xs font-mono outline-none focus:border-slate-900"
+                        className="mt-1 w-full h-9 px-3 rounded-xl border border-slate-200 text-xs font-mono outline-none focus:border-[#FF6000]"
                       />
                     </label>
                     <label className="block">
@@ -2084,7 +2084,7 @@ export const AdminPage: React.FC = () => {
                         onChange={(e) =>
                           setUserForm((f) => ({ ...f, shipping_address: e.target.value }))
                         }
-                        className="mt-1 w-full p-2.5 rounded-xl border border-slate-200 text-xs outline-none focus:border-slate-900 resize-none"
+                        className="mt-1 w-full p-2.5 rounded-xl border border-slate-200 text-xs outline-none focus:border-[#FF6000] resize-none"
                       />
                     </label>
                   </div>
@@ -2100,7 +2100,7 @@ export const AdminPage: React.FC = () => {
                     <button
                       type="submit"
                       disabled={savingUser}
-                      className="h-10 px-5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 disabled:opacity-60 inline-flex items-center gap-1.5"
+                      className="h-10 px-5 rounded-xl bg-[#FF6000] text-white text-xs font-semibold hover:bg-[#E55600] disabled:opacity-60 inline-flex items-center gap-1.5"
                     >
                       {savingUser && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                       {savingUser ? 'Kaydediliyor...' : 'Üye Bilgilerini Kaydet'}
@@ -2113,7 +2113,7 @@ export const AdminPage: React.FC = () => {
               {userModalTab === 'balance' && (
                 <form onSubmit={handleSaveUserBalance} className="space-y-4">
                   {/* Mevcut Bakiye Özet Kutusu */}
-                  <div className="rounded-2xl p-4 bg-gradient-to-br from-slate-900 to-slate-800 text-white flex items-center justify-between gap-4">
+                  <div className="rounded-2xl p-4 bg-gradient-to-br from-[#FF6000] to-[#FF8500] text-white flex items-center justify-between gap-4">
                     <div>
                       <p className="text-[11px] text-slate-300 font-medium">Mevcut Kullanılabilir Bakiye</p>
                       <p className="text-2xl font-extrabold tabular-nums mt-0.5">
@@ -2194,7 +2194,7 @@ export const AdminPage: React.FC = () => {
                       value={balanceValue}
                       onChange={(e) => setBalanceValue(e.target.value)}
                       placeholder={balanceMode === 'adjust' ? 'Örn: 500 veya -250' : 'Örn: 1500'}
-                      className="mt-1.5 w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 text-sm font-semibold tabular-nums outline-none transition"
+                      className="mt-1.5 w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] text-sm font-semibold tabular-nums outline-none transition"
                     />
                   </label>
 
@@ -2208,7 +2208,7 @@ export const AdminPage: React.FC = () => {
                       value={balanceNote}
                       onChange={(e) => setBalanceNote(e.target.value)}
                       placeholder="Örn: Kampanya bonusu, manuel düzeltme, iade telafisi..."
-                      className="mt-1.5 w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 text-sm outline-none transition"
+                      className="mt-1.5 w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] text-sm outline-none transition"
                     />
                   </label>
 
@@ -2274,7 +2274,7 @@ export const AdminPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => void loadSelectedUserLogs(editingUser.id)}
-                      className="text-xs font-semibold text-blue-600 hover:underline inline-flex items-center gap-1"
+                      className="text-xs font-semibold text-[#FF6000] hover:underline inline-flex items-center gap-1"
                     >
                       <RefreshCw className={`w-3 h-3 ${loadingUserLogs ? 'animate-spin' : ''}`} />
                       Yenile

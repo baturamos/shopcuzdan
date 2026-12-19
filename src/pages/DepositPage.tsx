@@ -121,7 +121,7 @@ export const DepositPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/deposit-records')}
-            className="text-xs font-semibold text-blue-600 hover:underline"
+            className="text-xs font-semibold text-[#FF6000] hover:underline"
           >
             Kayıtlar
           </button>
@@ -158,7 +158,7 @@ export const DepositPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => void handleCopy(row.label, row.value)}
-                className="shrink-0 px-3 h-8 rounded-lg border border-blue-200 bg-blue-50/70 text-blue-600 text-xs font-semibold hover:bg-blue-100/70 active:scale-95 transition inline-flex items-center gap-1"
+                className="shrink-0 px-3 h-8 rounded-lg border border-blue-200 bg-blue-50/70 text-[#FF6000] text-xs font-semibold hover:bg-blue-100/70 active:scale-95 transition inline-flex items-center gap-1"
               >
                 <Copy className="w-3 h-3" />
                 Kopyala
@@ -229,7 +229,7 @@ export const DepositPage: React.FC = () => {
                         setReceiptUrl('');
                         if (fileInputRef.current) fileInputRef.current.value = '';
                       }}
-                      className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-slate-900/75 text-white flex items-center justify-center hover:bg-slate-900 transition"
+                      className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-slate-900/75 text-white flex items-center justify-center hover:bg-[#FF6000] transition"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -239,7 +239,7 @@ export const DepositPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-32 h-32 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 hover:border-blue-500 hover:bg-blue-50/40 flex flex-col items-center justify-center gap-1.5 text-slate-400 hover:text-blue-600 transition"
+                  className="w-32 h-32 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 hover:border-blue-500 hover:bg-blue-50/40 flex flex-col items-center justify-center gap-1.5 text-slate-400 hover:text-[#FF6000] transition"
                 >
                   <Camera className="w-7 h-7" />
                   <span className="text-[11px] font-semibold">Fotoğraf Yükle</span>
@@ -256,7 +256,7 @@ export const DepositPage: React.FC = () => {
           <button
             type="submit"
             disabled={submitting || uploading}
-            className="w-full h-12 rounded-full bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 active:scale-[0.99] shadow-sm transition disabled:opacity-60"
+            className="w-full h-12 rounded-full bg-[#FF6000] text-white font-semibold text-sm hover:bg-[#E55600] active:scale-[0.99] shadow-sm transition disabled:opacity-60"
           >
             {submitting ? 'Gönderiliyor...' : 'Yükleme Talebi Gönder'}
           </button>

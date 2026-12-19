@@ -161,7 +161,7 @@ export const OrderDetailPage: React.FC = () => {
                 type="button"
                 disabled={paying}
                 onClick={() => void handlePayNow()}
-                className="w-full h-12 rounded-full bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 active:scale-[0.99] shadow-sm transition disabled:opacity-60"
+                className="w-full h-12 rounded-full bg-[#FF6000] text-white font-semibold text-sm hover:bg-[#E55600] active:scale-[0.99] shadow-sm transition disabled:opacity-60"
               >
                 {paying ? 'Ödeme Yapılıyor...' : `Bakiye ile Öde (${formatTL(order.total_price)})`}
               </button>

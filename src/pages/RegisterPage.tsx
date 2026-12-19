@@ -76,7 +76,7 @@ export const RegisterPage: React.FC = () => {
               <span className="text-xs font-semibold text-slate-700">
                 Telefon Numarası veya Kullanıcı Adı
               </span>
-              <div className="mt-1.5 flex items-center gap-2.5 h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus-within:bg-white focus-within:border-slate-900 focus-within:ring-2 focus-within:ring-slate-900/10 transition">
+              <div className="mt-1.5 flex items-center gap-2.5 h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus-within:bg-white focus-within:border-[#FF6000] focus-within:ring-2 focus-within:ring-[#FF6000]/20 transition">
                 <Phone className="w-4 h-4 text-slate-400 shrink-0" />
                 <input
                   type="text"
@@ -90,7 +90,7 @@ export const RegisterPage: React.FC = () => {
 
             <label className="block">
               <span className="text-xs font-semibold text-slate-700">Giriş Şifresi</span>
-              <div className="mt-1.5 flex items-center gap-2.5 h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus-within:bg-white focus-within:border-slate-900 focus-within:ring-2 focus-within:ring-slate-900/10 transition">
+              <div className="mt-1.5 flex items-center gap-2.5 h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus-within:bg-white focus-within:border-[#FF6000] focus-within:ring-2 focus-within:ring-[#FF6000]/20 transition">
                 <Lock className="w-4 h-4 text-slate-400 shrink-0" />
                 <input
                   type="password"
@@ -104,7 +104,7 @@ export const RegisterPage: React.FC = () => {
 
             <label className="block">
               <span className="text-xs font-semibold text-slate-700">Ödeme / Çekim Şifresi</span>
-              <div className="mt-1.5 flex items-center gap-2.5 h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus-within:bg-white focus-within:border-slate-900 focus-within:ring-2 focus-within:ring-slate-900/10 transition">
+              <div className="mt-1.5 flex items-center gap-2.5 h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus-within:bg-white focus-within:border-[#FF6000] focus-within:ring-2 focus-within:ring-[#FF6000]/20 transition">
                 <KeyRound className="w-4 h-4 text-slate-400 shrink-0" />
                 <input
                   type="password"
@@ -120,7 +120,7 @@ export const RegisterPage: React.FC = () => {
               <span className="text-xs font-semibold text-slate-700">
                 Davet Kodu <span className="text-slate-400 font-normal">(Opsiyonel)</span>
               </span>
-              <div className="mt-1.5 flex items-center gap-2.5 h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus-within:bg-white focus-within:border-slate-900 focus-within:ring-2 focus-within:ring-slate-900/10 transition">
+              <div className="mt-1.5 flex items-center gap-2.5 h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus-within:bg-white focus-within:border-[#FF6000] focus-within:ring-2 focus-within:ring-[#FF6000]/20 transition">
                 <Gift className="w-4 h-4 text-slate-400 shrink-0" />
                 <input
                   type="text"
@@ -136,14 +136,14 @@ export const RegisterPage: React.FC = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full h-12 rounded-full bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 active:scale-[0.99] shadow-sm transition disabled:opacity-60"
+            className="w-full h-12 rounded-full bg-[#FF6000] text-white font-semibold text-sm hover:bg-[#E55600] active:scale-[0.99] shadow-sm transition disabled:opacity-60"
           >
             {submitting ? 'Kayıt Oluşturuluyor...' : 'Kayıt Ol'}
           </button>
 
           <div className="text-center text-xs text-slate-500 pt-1">
             Zaten hesabınız var mı?{' '}
-            <Link to="/login" className="font-semibold text-blue-600 hover:underline">
+            <Link to="/login" className="font-semibold text-[#FF6000] hover:underline">
               Giriş Yap
             </Link>
           </div>

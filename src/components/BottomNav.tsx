@@ -38,7 +38,7 @@ export const BottomNav: React.FC = () => {
               >
                 <Icon className={`w-5 h-5 ${isActive ? 'stroke-[2.3]' : 'stroke-[1.8]'}`} />
                 {item.badge !== undefined && item.badge > 0 && (
-                  <span className="absolute -top-0.5 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-slate-900 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">
+                  <span className="absolute -top-0.5 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#FF6000] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">
                     {item.badge > 99 ? '99+' : item.badge}
                   </span>
                 )}

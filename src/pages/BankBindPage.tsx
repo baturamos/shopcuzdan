@@ -69,7 +69,7 @@ export const BankBindPage: React.FC = () => {
                 value={bankHolderName}
                 onChange={(e) => setBankHolderName(e.target.value)}
                 placeholder="Adınızı ve soyadınızı girin"
-                className="mt-1.5 w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition"
+                className="mt-1.5 w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] focus:ring-2 focus:ring-[#FF6000]/20 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition"
               />
             </label>
 
@@ -80,7 +80,7 @@ export const BankBindPage: React.FC = () => {
                 value={bankName}
                 onChange={(e) => setBankName(e.target.value)}
                 placeholder="Banka adını girin"
-                className="mt-1.5 w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition"
+                className="mt-1.5 w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] focus:ring-2 focus:ring-[#FF6000]/20 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition"
               />
             </label>
 
@@ -91,7 +91,7 @@ export const BankBindPage: React.FC = () => {
                 value={bankIban}
                 onChange={(e) => setBankIban(e.target.value.toUpperCase())}
                 placeholder="TR00 0000 0000 0000 0000 0000 00"
-                className="mt-1.5 w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 text-sm font-mono text-slate-900 placeholder:font-sans placeholder:text-slate-400 outline-none transition uppercase"
+                className="mt-1.5 w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] focus:ring-2 focus:ring-[#FF6000]/20 text-sm font-mono text-slate-900 placeholder:font-sans placeholder:text-slate-400 outline-none transition uppercase"
               />
             </label>
           </div>
@@ -99,7 +99,7 @@ export const BankBindPage: React.FC = () => {
           <button
             type="submit"
             disabled={saving}
-            className="w-full h-12 rounded-full bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 active:scale-[0.99] shadow-sm transition disabled:opacity-60"
+            className="w-full h-12 rounded-full bg-[#FF6000] text-white font-semibold text-sm hover:bg-[#E55600] active:scale-[0.99] shadow-sm transition disabled:opacity-60"
           >
             {saving ? 'Kaydediliyor...' : 'Banka Hesabını Bağla'}
           </button>

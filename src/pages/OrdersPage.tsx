@@ -103,13 +103,13 @@ export const OrdersPage: React.FC = () => {
                 onClick={() => setActiveTab(tab.key)}
                 className={`relative shrink-0 flex-1 min-w-fit px-3 py-2.5 md:py-2 md:rounded-xl text-[12.5px] whitespace-nowrap transition ${
                   isActive
-                    ? 'font-bold text-slate-900 md:bg-slate-900 md:text-white'
+                    ? 'font-bold text-slate-900 md:bg-[#FF6000] md:text-white'
                     : 'font-medium text-slate-500 hover:text-slate-800'
                 }`}
               >
                 {tab.label}
                 {isActive && (
-                  <span className="md:hidden absolute bottom-0 left-3 right-3 h-[2.5px] rounded-full bg-slate-900" />
+                  <span className="md:hidden absolute bottom-0 left-3 right-3 h-[2.5px] rounded-full bg-[#FF6000]" />
                 )}
               </button>
             );
@@ -199,7 +199,7 @@ export const OrdersPage: React.FC = () => {
                         type="button"
                         disabled={isBusy}
                         onClick={() => void handlePay(order.id)}
-                        className="px-4 h-8 rounded-full bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 active:scale-95 transition disabled:opacity-50"
+                        className="px-4 h-8 rounded-full bg-[#FF6000] text-white text-xs font-semibold hover:bg-[#E55600] active:scale-95 transition disabled:opacity-50"
                       >
                         {isBusy ? 'İşleniyor...' : 'Öde'}
                       </button>

@@ -61,14 +61,14 @@ export const AddressesPage: React.FC = () => {
               value={shippingAddress}
               onChange={(e) => setShippingAddress(e.target.value)}
               placeholder="Ad Soyad, Mahalle, Sokak, Bina/Daire No, İlçe / İl ve iletişim telefonunuzu yazın..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 p-3.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none resize-none transition"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#FF6000] focus:ring-2 focus:ring-[#FF6000]/20 p-3.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none resize-none transition"
             />
           </section>
 
           <button
             type="submit"
             disabled={saving}
-            className="w-full h-12 rounded-full bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 active:scale-[0.99] shadow-sm transition disabled:opacity-60"
+            className="w-full h-12 rounded-full bg-[#FF6000] text-white font-semibold text-sm hover:bg-[#E55600] active:scale-[0.99] shadow-sm transition disabled:opacity-60"
           >
             {saving ? 'Kaydediliyor...' : 'Adresi Kaydet'}
           </button>

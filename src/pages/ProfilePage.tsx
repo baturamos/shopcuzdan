@@ -143,7 +143,7 @@ export const ProfilePage: React.FC = () => {
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="h-9 px-3.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 flex items-center gap-1.5 transition"
+            className="h-9 px-3.5 rounded-xl bg-[#FF6000] text-white text-xs font-semibold hover:bg-[#E55600] flex items-center gap-1.5 transition"
           >
             <Settings className="w-3.5 h-3.5" />
             Hesap Ayarları

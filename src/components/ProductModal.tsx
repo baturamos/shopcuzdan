@@ -91,7 +91,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
             type="button"
             onClick={onClose}
             aria-label="Kapat"
-            className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-slate-900/60 backdrop-blur-xs text-white flex items-center justify-center hover:bg-slate-900/80 transition"
+            className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-slate-900/60 backdrop-blur-xs text-white flex items-center justify-center hover:bg-[#E55600]/80 transition"
           >
             <X className="w-4 h-4" />
           </button>
@@ -164,7 +164,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
               type="button"
               disabled={submitting !== null}
               onClick={handleAddToCart}
-              className="h-12 rounded-full border border-slate-900 text-slate-900 font-semibold text-sm flex items-center justify-center gap-2 hover:bg-slate-50 active:scale-[0.98] transition disabled:opacity-50"
+              className="h-12 rounded-full border border-[#FF6000] text-slate-900 font-semibold text-sm flex items-center justify-center gap-2 hover:bg-slate-50 active:scale-[0.98] transition disabled:opacity-50"
             >
               <ShoppingCart className="w-4 h-4" />
               {submitting === 'cart' ? 'Ekleniyor...' : 'Sepete Ekle'}
@@ -173,7 +173,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
               type="button"
               disabled={submitting !== null}
               onClick={handleBuyNow}
-              className="h-12 rounded-full bg-slate-900 text-white font-semibold text-sm flex items-center justify-center gap-2 hover:bg-slate-800 active:scale-[0.98] shadow-sm transition disabled:opacity-50"
+              className="h-12 rounded-full bg-[#FF6000] text-white font-semibold text-sm flex items-center justify-center gap-2 hover:bg-[#E55600] active:scale-[0.98] shadow-sm transition disabled:opacity-50"
             >
               <Zap className="w-4 h-4" />
               {submitting === 'buy' ? 'Oluşturuluyor...' : 'Hemen Satın Al'}

@@ -95,7 +95,7 @@ export const CartPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="mt-5 px-6 h-10 rounded-full bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition"
+            className="mt-5 px-6 h-10 rounded-full bg-[#FF6000] text-white text-xs font-semibold hover:bg-[#E55600] transition"
           >
             Alışverişe Başla
           </button>
@@ -182,7 +182,7 @@ export const CartPage: React.FC = () => {
               type="button"
               disabled={submitting}
               onClick={() => void handleCreateOrder()}
-              className="w-full h-12 rounded-full bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 active:scale-[0.99] shadow-sm transition disabled:opacity-60"
+              className="w-full h-12 rounded-full bg-[#FF6000] text-white text-sm font-semibold hover:bg-[#E55600] active:scale-[0.99] shadow-sm transition disabled:opacity-60"
             >
               {submitting ? 'Oluşturuluyor...' : 'Sipariş Oluştur'}
             </button>
@@ -203,7 +203,7 @@ export const CartPage: React.FC = () => {
                 type="button"
                 disabled={submitting}
                 onClick={() => void handleCreateOrder()}
-                className="px-6 h-11 rounded-full bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 active:scale-95 shadow-sm transition disabled:opacity-60"
+                className="px-6 h-11 rounded-full bg-[#FF6000] text-white text-sm font-semibold hover:bg-[#E55600] active:scale-95 shadow-sm transition disabled:opacity-60"
               >
                 {submitting ? 'Oluşturuluyor...' : 'Sipariş Oluştur'}
               </button>
